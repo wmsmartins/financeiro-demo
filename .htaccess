@@ -1,0 +1,9 @@
+# Defesa para quem publica a pasta inteira do projeto pelo htdocs do Apache
+# (ex.: http://localhost/financeiro-demo/). Nada fora de backend/public/ deve
+# ser acessível pela web: db/, docs/, testes/, backend/src/, backend/config/,
+# backend/bin/ etc. A única liberação é o .htaccess de backend/public/.
+# Depende de AllowOverride habilitado; sem ele este arquivo é ignorado.
+# Forma recomendada: raiz web apontando direto para backend/public/ (layout A)
+# ou só o conteúdo de backend/public/ dentro de public_html/ (layout B).
+Require all denied
+Options -Indexes

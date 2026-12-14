@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Protótipo estático (T2). Na vitrine, a CSP vai em meta. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+    <title>Painel - Doceria Exemplo — empresa fictícia</title>
+    <link rel="icon" href="../../backend/public/assets/img/icone.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../backend/public/assets/css/app.css">
+</head>
+<body class="pagina-interna">
+    <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
+    <!-- Faixa da vitrine: SÓ na vitrine estática (vitrine.ativa).
+         Na aplicação real este parágrafo não é renderizado. -->
+    <p class="faixa-demo" role="note"><strong>Demonstração somente leitura com dados fictícios.</strong> Nada aqui pode ser salvo. A versão real roda em PHP + MySQL.</p>
+
+    <header class="topo" id="topo">
+        <a class="marca" href="painel.html">
+            <span class="marca-simbolo" aria-hidden="true">D</span>
+            <span class="marca-textos">
+                <span class="marca-nome">Doceria Exemplo — empresa fictícia</span>
+                <span class="marca-sistema">Controle financeiro</span>
+            </span>
+        </a>
+        <!-- [data-alternar-menu]: começa hidden; o app.js remove o hidden,
+             põe data-menu="fechado" no .topo e alterna aria-expanded. -->
+        <button type="button" class="botao-menu" data-alternar-menu aria-controls="menu-principal" aria-expanded="false" hidden>
+            <span class="botao-menu-icone" aria-hidden="true"></span>
+            Menu
+        </button>
+        <nav class="menu" id="menu-principal" aria-label="Menu principal">
+            <ul>
+                <li><a href="painel.html" aria-current="page">Painel</a></li>
+                <li><a href="transacoes.html">Transações</a></li>
+                <li><a href="categorias.html">Categorias</a></li>
+                <li><a href="relatorios.html">Relatórios</a></li>
+                <li><a href="metas.html">Metas</a></li>
+                <li><a href="configuracoes.html">Configurações</a></li>
+                <li><a href="ajuda.html">Ajuda</a></li>
+            </ul>
+        </nav>
+        <div class="menu-usuario">
+            <span>Administrador</span>
+            <form method="post" action="logout.php">
+                <input type="hidden" name="csrf" value="">
+                <button type="submit">Sair</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="conteudo" id="conteudo" tabindex="-1">
+        <div class="cabecalho-pagina">
+            <div>
+                <h1>Painel</h1>
+                <p class="cabecalho-pagina-contexto">Situação em 10/12/2026</p>
+            </div>
+            <div class="acoes">
+                <a class="botao botao--primario" href="transacao.html">Nova transação</a>
+            </div>
+        </div>
+
+        <section aria-labelledby="titulo-resumo">
+            <h2 class="sr-only" id="titulo-resumo">Resumo de dezembro/2026</h2>
+            <ul class="indicadores">
+                <li class="indicador indicador--saldo" id="indicador-saldo">
+                    <h3 class="indicador-rotulo">Saldo atual</h3>
+                    <p class="indicador-valor">R$ 42.318,64</p>
+                    <p class="indicador-apoio">Saldo inicial mais tudo o que entrou, menos tudo o que saiu.</p>
+                    <p class="indicador-referencia">Até 10/12/2026</p>
+                </li>
+                <li class="indicador indicador--entrada" id="indicador-entradas">
+                    <h3 class="indicador-rotulo">Entradas do mês</h3>
+                    <p class="indicador-valor">R$ 9.848,20</p>
+                    <p class="indicador-apoio">Entradas de dezembro/2026</p>
+                    <p class="indicador-referencia">De 01/12/2026 a 10/12/2026</p>
+                </li>
+                <li class="indicador indicador--despesa" id="indicador-despesas">
+                    <h3 class="indicador-rotulo">Despesas do mês</h3>
+                    <p class="indicador-valor">R$ 9.570,00</p>
+                    <p class="indicador-apoio">Despesas de dezembro/2026</p>
+                    <p class="indicador-referencia">De 01/12/2026 a 10/12/2026</p>
+                </li>
+                <li class="indicador indicador--resultado" id="indicador-resultado">
+                    <h3 class="indicador-rotulo">Resultado do mês</h3>
+                    <!-- Negativo: texto com "−" E classe valor-negativo. -->
+                    <p class="indicador-valor">+ R$ 278,20</p>
+                    <p class="indicador-apoio">Entradas menos despesas no mês</p>
+                    <p class="indicador-referencia">De 01/12/2026 a 10/12/2026</p>
+                </li>
+            </ul>
+        </section>
+
+        <section class="cartao" aria-labelledby="titulo-fluxo">
+            <div class="cartao-cabecalho">
+                <h2 id="titulo-fluxo">Entradas e despesas — últimos 12 meses</h2>
+                <span class="texto-secundario texto-pequeno">janeiro/2026 a dezembro/2026</span>
+            </div>
+            <ul class="grafico-legenda" aria-hidden="true">
+                <li><span class="grafico-legenda-marca grafico-legenda-marca--entrada"></span>Entradas (1ª barra)</li>
+                <li><span class="grafico-legenda-marca grafico-legenda-marca--despesa"></span>Despesas (2ª barra)</li>
+            </ul>
+            <!-- bloco JSON não executável (json_encode com JSON_HEX_*). -->
+            <script type="application/json" id="dados-fluxo">{"meses":[{"mes":"2026-01","rotulo":"jan/26","entradas_centavos":3124000,"despesas_centavos":2788050},{"mes":"2026-02","rotulo":"fev/26","entradas_centavos":2811530,"despesas_centavos":2690210},{"mes":"2026-03","rotulo":"mar/26","entradas_centavos":3048090,"despesas_centavos":2745500},{"mes":"2026-04","rotulo":"abr/26","entradas_centavos":3390240,"despesas_centavos":2811075},{"mes":"2026-05","rotulo":"mai/26","entradas_centavos":3688000,"despesas_centavos":2964020},{"mes":"2026-06","rotulo":"jun/26","entradas_centavos":3421560,"despesas_centavos":3012000},{"mes":"2026-07","rotulo":"jul/26","entradas_centavos":2974010,"despesas_centavos":2799540},{"mes":"2026-08","rotulo":"ago/26","entradas_centavos":3090500,"despesas_centavos":2831090},{"mes":"2026-09","rotulo":"set/26","entradas_centavos":3266075,"despesas_centavos":2900460},{"mes":"2026-10","rotulo":"out/26","entradas_centavos":3512040,"despesas_centavos":3088000},{"mes":"2026-11","rotulo":"nov/26","entradas_centavos":3745020,"despesas_centavos":3121530},{"mes":"2026-12","rotulo":"dez/26","entradas_centavos":984820,"despesas_centavos":957000}]}</script>
+            <!-- o servidor entrega data-estado="sem-js" e só o aviso.
+                 O grafico.js insere o SVG antes do aviso e troca para "pronto"
+                 (ou "vazio"/"erro", mantendo o aviso). Aqui o SVG é a
+                 REFERÊNCIA VISUAL estática. -->
+            <div id="grafico-fluxo" class="grafico-area" data-estado="pronto" role="region" aria-labelledby="titulo-fluxo" tabindex="0">
+            <svg class="grafico-svg" viewBox="0 0 600 260" role="img" aria-labelledby="grafico-fluxo-titulo grafico-fluxo-desc" focusable="false">
+                <title id="grafico-fluxo-titulo">Entradas e despesas por mês, de janeiro a dezembro de 2026</title>
+                <desc id="grafico-fluxo-desc">Barras agrupadas por mês: a primeira barra de cada mês é a entrada, a segunda é a despesa. Os valores exatos estão na tabela logo abaixo.</desc>
+                <line class="grafico-eixo" x1="64" x2="592" y1="220" y2="220"/>
+                <text class="grafico-eixo-texto" x="56" y="224" text-anchor="end">R$ 0</text>
+                <line class="grafico-grade" x1="64" x2="592" y1="169" y2="169"/>
+                <text class="grafico-eixo-texto" x="56" y="173" text-anchor="end">R$ 10 mil</text>
+                <line class="grafico-grade" x1="64" x2="592" y1="118" y2="118"/>
+                <text class="grafico-eixo-texto" x="56" y="122" text-anchor="end">R$ 20 mil</text>
+                <line class="grafico-grade" x1="64" x2="592" y1="67" y2="67"/>
+                <text class="grafico-eixo-texto" x="56" y="71" text-anchor="end">R$ 30 mil</text>
+                <line class="grafico-grade" x1="64" x2="592" y1="16" y2="16"/>
+                <text class="grafico-eixo-texto" x="56" y="20" text-anchor="end">R$ 40 mil</text>
+                <g>
+                    <rect class="grafico-barra grafico-barra--entrada" x="70.5" y="60.7" width="14" height="159.3"><title>jan/26: entradas R$ 31.240,00</title></rect>
+                    <rect class="grafico-barra grafico-barra--despesa" x="87.5" y="77.8" width="14" height="142.2"><title>jan/26: despesas R$ 27.880,50</title></rect>
+                    <text class="grafico-eixo-texto" x="86.0" y="240" text-anchor="middle">jan</text>
+                </g>
+                <g>
+                    <rect class="grafico-barra grafico-barra--entrada" x="114.5" y="76.6" width="14" height="143.4"><title>fev/26: entradas R$ 28.115,30</title></rect>
+                    <rect class="grafico-barra grafico-barra--despesa" x="131.5" y="82.8" width="14" height="137.2"><title>fev/26: despesas R$ 26.902,10</title></rect>
+                    <text class="grafico-eixo-texto" x="130.0" y="240" text-anchor="middle">fev</text>
+                </g>
+                <g>
+                    <rect class="grafico-barra grafico-barra--entrada" x="158.5" y="64.5" width="14" height="155.5"><title>mar/26: entradas R$ 30.480,90</title></rect>
+                    <rect class="grafico-barra grafico-barra--despesa" x="175.5" y="80.0" width="14" height="140.0"><title>mar/26: despesas R$ 27.455,00</title></rect>
+                    <text class="grafico-eixo-texto" x="174.0" y="240" text-anchor="middle">mar</text>
+                </g>
+                <g>
+                    <rect class="grafico-barra grafico-barra--entrada" x="202.5" y="47.1" width="14" height="172.9"><title>abr/26: entradas R$ 33.902,40</title></rect>
+                    <rect class="grafico-barra grafico-barra--despesa" x="219.5" y="76.6" width="14" height="143.4"><title>abr/26: despesas R$ 28.110,75</title></rect>
+                    <text class="grafico-eixo-texto" x="218.0" y="240" text-anchor="middle">abr</text>
+                </g>
+                <g>
+                    <rect class="grafico-barra grafico-barra--entrada" x="246.5" y="31.9" width="14" height="188.1"><title>mai/26: entradas R$ 36.880,00</title></rect>
+                    <rect class="grafico-barra grafico-barra--despesa" x="263.5" y="68.8" width="14" height="151.2"><title>mai/26: despesas R$ 29.640,20</title></rect>
+                    <text class="grafico-eixo-texto" x="262.0" y="240" text-anchor="middle">mai</text>
+                </g>
+                <g>
+                    <rect class="grafico-barra grafico-barra--entrada" x="290.5" y="45.5" width="14" height="174.5"><title>jun/26: entradas R$ 34.215,60</title></rect>
+                    <rect class="grafico-barra grafico-barra--despesa" x="307.5" y="66.4" width="14" height="153.6"><title>jun/26: despesas R$ 30.120,00</title></rect>
+                    <text class="grafico-eixo-texto" x="306.0" y="240" text-anchor="middle">jun</text>
+                </g>
+                <g>
+                    <rect class="grafico-barra grafico-barra--entrada" x="334.5" y="68.3" width="14" height="151.7"><title>jul/26: entradas R$ 29.740,10</title></rect>
+                    <rect class="grafico-barra grafico-barra--despesa" x="351.5" y="77.2" width="14" height="142.8"><title>jul/26: despesas R$ 27.995,40</title></rect>
+                    <text class="grafico-eixo-texto" x="350.0" y="240" text-anchor="middle">jul</text>
+                </g>
+                <g>
+                    <rect class="grafico-barra grafico-barra--entrada" x="378.5" y="62.4" width="14" height="157.6"><title>ago/26: entradas R$ 30.905,00</title></rect>
+                    <rect class="grafico-barra grafico-barra--despesa" x="395.5" y="75.6" width="14" height="144.4"><title>ago/26: despesas R$ 28.310,90</title></rect>
+                    <text class="grafico-eixo-texto" x="394.0" y="240" text-anchor="middle">ago</text>
+                </g>
+                <g>
+                    <rect class="grafico-barra grafico-barra--entrada" x="422.5" y="53.4" width="14" height="166.6"><title>set/26: entradas R$ 32.660,75</title></rect>
+                    <rect class="grafico-barra grafico-barra--despesa" x="439.5" y="72.1" width="14" height="147.9"><title>set/26: despesas R$ 29.004,60</title></rect>
+                    <text class="grafico-eixo-texto" x="438.0" y="240" text-anchor="middle">set</text>
+                </g>
+                <g>
+                    <rect class="grafico-barra grafico-barra--entrada" x="466.5" y="40.9" width="14" height="179.1"><title>out/26: entradas R$ 35.120,40</title></rect>
+                    <rect class="grafico-barra grafico-barra--despesa" x="483.5" y="62.5" width="14" height="157.5"><title>out/26: despesas R$ 30.880,00</title></rect>
+                    <text class="grafico-eixo-texto" x="482.0" y="240" text-anchor="middle">out</text>
+                </g>
+                <g>
+                    <rect class="grafico-barra grafico-barra--entrada" x="510.5" y="29.0" width="14" height="191.0"><title>nov/26: entradas R$ 37.450,20</title></rect>
+                    <rect class="grafico-barra grafico-barra--despesa" x="527.5" y="60.8" width="14" height="159.2"><title>nov/26: despesas R$ 31.215,30</title></rect>
+                    <text class="grafico-eixo-texto" x="526.0" y="240" text-anchor="middle">nov</text>
+                </g>
+                <g>
+                    <rect class="grafico-barra grafico-barra--entrada" x="554.5" y="169.8" width="14" height="50.2"><title>dez/26: entradas R$ 9.848,20</title></rect>
+                    <rect class="grafico-barra grafico-barra--despesa" x="571.5" y="171.2" width="14" height="48.8"><title>dez/26: despesas R$ 9.570,00</title></rect>
+                    <text class="grafico-eixo-texto" x="570.0" y="240" text-anchor="middle">dez</text>
+                </g>
+            </svg>
+                <p class="grafico-aviso">O gráfico não pôde ser exibido. Os mesmos valores estão em “Ver valores em tabela”, logo abaixo.</p>
+            </div>
+            <p class="grafico-nota">Dezembro/2026 mostra só os lançamentos até hoje (10/12/2026).</p>
+            <details class="tabela-equivalente" id="tabela-fluxo">
+                <summary>Ver valores em tabela</summary>
+                <div class="tabela-rolagem">
+                    <table class="tabela">
+                        <caption>Entradas e despesas por mês, em reais</caption>
+                        <thead>
+                            <tr><th scope="col">Mês</th><th scope="col" class="col-numero">Entradas</th><th scope="col" class="col-numero">Despesas</th></tr>
+                        </thead>
+                        <tbody>
+                        <tr><th scope="row">jan/26</th><td class="col-numero">R$ 31.240,00</td><td class="col-numero">R$ 27.880,50</td></tr>
+                        <tr><th scope="row">fev/26</th><td class="col-numero">R$ 28.115,30</td><td class="col-numero">R$ 26.902,10</td></tr>
+                        <tr><th scope="row">mar/26</th><td class="col-numero">R$ 30.480,90</td><td class="col-numero">R$ 27.455,00</td></tr>
+                        <tr><th scope="row">abr/26</th><td class="col-numero">R$ 33.902,40</td><td class="col-numero">R$ 28.110,75</td></tr>
+                        <tr><th scope="row">mai/26</th><td class="col-numero">R$ 36.880,00</td><td class="col-numero">R$ 29.640,20</td></tr>
+                        <tr><th scope="row">jun/26</th><td class="col-numero">R$ 34.215,60</td><td class="col-numero">R$ 30.120,00</td></tr>
+                        <tr><th scope="row">jul/26</th><td class="col-numero">R$ 29.740,10</td><td class="col-numero">R$ 27.995,40</td></tr>
+                        <tr><th scope="row">ago/26</th><td class="col-numero">R$ 30.905,00</td><td class="col-numero">R$ 28.310,90</td></tr>
+                        <tr><th scope="row">set/26</th><td class="col-numero">R$ 32.660,75</td><td class="col-numero">R$ 29.004,60</td></tr>
+                        <tr><th scope="row">out/26</th><td class="col-numero">R$ 35.120,40</td><td class="col-numero">R$ 30.880,00</td></tr>
+                        <tr><th scope="row">nov/26</th><td class="col-numero">R$ 37.450,20</td><td class="col-numero">R$ 31.215,30</td></tr>
+                        <tr><th scope="row">dez/26</th><td class="col-numero">R$ 9.848,20</td><td class="col-numero">R$ 9.570,00</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+        </section>
+
+        <section class="cartao secao" aria-labelledby="titulo-ultimas">
+            <div class="cartao-cabecalho">
+                <h2 id="titulo-ultimas">Últimas transações</h2>
+                <a href="transacoes.html">Ver todas<span class="sr-only"> as transações</span></a>
+            </div>
+            <ul class="lista-transacoes" id="ultimas-transacoes">
+            <li>
+                <a class="lista-transacoes-descricao" href="transacao.html?id=131">Mesa de doces para evento</a>
+                <span class="lista-transacoes-detalhe">06/12/2026 · Eventos e festas · Entrada</span>
+                <span class="valor valor--entrada">+ R$ 1.900,00</span>
+            </li>
+            <li>
+                <a class="lista-transacoes-descricao" href="transacao.html?id=130">Vendas no balcão</a>
+                <span class="lista-transacoes-detalhe">06/12/2026 · Vendas no balcão · Entrada</span>
+                <span class="valor valor--entrada">+ R$ 1.350,00</span>
+            </li>
+            <li>
+                <a class="lista-transacoes-descricao" href="transacao.html?id=129">Aluguel da loja</a>
+                <span class="lista-transacoes-detalhe">05/12/2026 · Aluguel · Despesa</span>
+                <span class="valor valor--despesa">− R$ 2.200,00</span>
+            </li>
+            <li>
+                <a class="lista-transacoes-descricao" href="transacao.html?id=128">Vendas no balcão</a>
+                <span class="lista-transacoes-detalhe">05/12/2026 · Vendas no balcão · Entrada</span>
+                <span class="valor valor--entrada">+ R$ 1.402,30</span>
+            </li>
+            <li>
+                <a class="lista-transacoes-descricao" href="transacao.html?id=127">Compra de chocolate e laticínios</a>
+                <span class="lista-transacoes-detalhe">04/12/2026 · Ingredientes · Despesa</span>
+                <span class="valor valor--despesa">− R$ 3.340,00</span>
+            </li>
+            <li>
+                <a class="lista-transacoes-descricao" href="transacao.html?id=126">Encomenda de doces para festa</a>
+                <span class="lista-transacoes-detalhe">04/12/2026 · Encomendas · Entrada</span>
+                <span class="valor valor--entrada">+ R$ 720,00</span>
+            </li>
+            <li>
+                <a class="lista-transacoes-descricao" href="transacao.html?id=125">Caixas e fitas</a>
+                <span class="lista-transacoes-detalhe">03/12/2026 · Embalagens · Despesa</span>
+                <span class="valor valor--despesa">− R$ 680,00</span>
+            </li>
+            <li>
+                <a class="lista-transacoes-descricao" href="transacao.html?id=124">Vendas no balcão</a>
+                <span class="lista-transacoes-detalhe">03/12/2026 · Vendas no balcão · Entrada</span>
+                <span class="valor valor--entrada">+ R$ 1.195,40</span>
+            </li>
+            <li>
+                <a class="lista-transacoes-descricao" href="transacao.html?id=123">Impulsionamento em redes sociais</a>
+                <span class="lista-transacoes-detalhe">02/12/2026 · Marketing · Despesa</span>
+                <span class="valor valor--despesa">− R$ 150,00</span>
+            </li>
+            <li>
+                <a class="lista-transacoes-descricao" href="transacao.html?id=122">Encomenda de bolo de aniversário</a>
+                <span class="lista-transacoes-detalhe">02/12/2026 · Encomendas · Entrada</span>
+                <span class="valor valor--entrada">+ R$ 690,00</span>
+            </li>
+            </ul>
+        </section>
+    </main>
+</body>
+</html>

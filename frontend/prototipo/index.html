@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Protótipo estático (T2). Na vitrine, a CSP vai em meta. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+    <title>Protótipos - Doceria Exemplo — empresa fictícia</title>
+    <link rel="icon" href="../../backend/public/assets/img/icone.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../backend/public/assets/css/app.css">
+</head>
+<body class="pagina-interna">
+    <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
+    <header class="topo" id="topo">
+        <a class="marca" href="painel.html">
+            <span class="marca-simbolo" aria-hidden="true">D</span>
+            <span class="marca-textos">
+                <span class="marca-nome">Doceria Exemplo — empresa fictícia</span>
+                <span class="marca-sistema">Controle financeiro</span>
+            </span>
+        </a>
+        <!-- [data-alternar-menu]: começa hidden; o app.js remove o hidden,
+             põe data-menu="fechado" no .topo e alterna aria-expanded. -->
+        <button type="button" class="botao-menu" data-alternar-menu aria-controls="menu-principal" aria-expanded="false" hidden>
+            <span class="botao-menu-icone" aria-hidden="true"></span>
+            Menu
+        </button>
+        <nav class="menu" id="menu-principal" aria-label="Menu principal">
+            <ul>
+                <li><a href="painel.html">Painel</a></li>
+                <li><a href="transacoes.html">Transações</a></li>
+                <li><a href="categorias.html">Categorias</a></li>
+                <li><a href="relatorios.html">Relatórios</a></li>
+                <li><a href="metas.html">Metas</a></li>
+                <li><a href="configuracoes.html">Configurações</a></li>
+                <li><a href="ajuda.html">Ajuda</a></li>
+            </ul>
+        </nav>
+        <div class="menu-usuario">
+            <span>Administrador</span>
+            <form method="post" action="logout.php">
+                <input type="hidden" name="csrf" value="">
+                <button type="submit">Sair</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="conteudo" id="conteudo" tabindex="-1">
+        <div class="cabecalho-pagina">
+            <div>
+                <h1>Protótipos estáticos (T2)</h1>
+                <p class="cabecalho-pagina-contexto">Referência visual para as views (T4) e o JavaScript (T5). Todos os dados são fictícios. O CSS é o mesmo da aplicação: backend/public/assets/css/app.css.</p>
+            </div>
+        </div>
+        <ul class="cartao">
+            <li><a href="login.html">Login</a></li>
+            <li><a href="painel.html">Painel</a></li>
+            <li><a href="transacoes.html">Transações (lista e filtros)</a></li>
+            <li><a href="transacao.html">Nova transação</a></li>
+            <li><a href="transacao-editar.html">Editar transação (com erros e exclusão)</a></li>
+            <li><a href="categorias.html">Categorias</a></li>
+            <li><a href="relatorios.html">Relatórios</a></li>
+            <li><a href="metas.html">Metas (dentro, atenção, ultrapassado, sem meta)</a></li>
+            <li><a href="configuracoes.html">Configurações</a></li>
+            <li><a href="ajuda.html">Ajuda</a></li>
+            <li><a href="erro.html">Página de erro</a></li>
+            <li><a href="estados.html">Catálogo de estados e componentes</a></li>
+        </ul>
+    </main>
+</body>
+</html>

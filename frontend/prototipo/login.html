@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Protótipo estático (T2). Na vitrine, a CSP vai em meta. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+    <title>Entrar - Doceria Exemplo — empresa fictícia</title>
+    <link rel="icon" href="../../backend/public/assets/img/icone.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../backend/public/assets/css/app.css">
+</head>
+<body class="pagina-login">
+    <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
+    <main class="conteudo" id="conteudo" tabindex="-1">
+        <section class="login" aria-labelledby="titulo-login">
+            <div class="login-marca">
+                <span class="marca-simbolo" aria-hidden="true">D</span>
+                <span class="marca-textos">
+                    <span class="marca-nome">Doceria Exemplo — empresa fictícia</span>
+                    <span class="marca-sistema">Controle financeiro</span>
+                </span>
+            </div>
+            <h1 id="titulo-login">Entrar</h1>
+            <form method="post" action="login.php" id="form-login" novalidate>
+                <input type="hidden" name="csrf" value="">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" maxlength="254" autocomplete="username" required>
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" name="senha" autocomplete="current-password" required>
+                <button type="submit" class="botao botao--primario">Entrar</button>
+            </form>
+            <p class="login-rodape">Esqueceu a senha? Fale com quem instalou o sistema.</p>
+        </section>
+    </main>
+</body>
+</html>

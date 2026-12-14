@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039;; img-src &#039;self&#039; data:; object-src &#039;none&#039;; base-uri &#039;none&#039;; form-action &#039;none&#039;">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nova transação - Doceria Exemplo — empresa fictícia</title>
+    <link rel="icon" href="assets/img/icone.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/app.css">
+    <script src="assets/js/app.js" defer></script>
+</head>
+<body class="pagina-interna">
+    <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
+    <p class="faixa-demo" role="note"><strong>Demonstração somente leitura com dados fictícios.</strong> Nada aqui pode ser salvo. A versão real roda em PHP + MySQL.</p>
+    <header class="topo" id="topo">
+        <a class="marca" href="painel.html">
+            <span class="marca-simbolo" aria-hidden="true">D</span>
+            <span class="marca-textos">
+                <span class="marca-nome">Doceria Exemplo — empresa fictícia</span>
+                <span class="marca-sistema">Controle financeiro</span>
+            </span>
+        </a>
+        <button type="button" class="botao-menu" data-alternar-menu aria-controls="menu-principal" aria-expanded="false" hidden>
+            <span class="botao-menu-icone" aria-hidden="true"></span>
+            Menu
+        </button>
+        <nav class="menu" id="menu-principal" aria-label="Menu principal">
+            <ul>
+                <li><a href="painel.html">Painel</a></li>
+                <li><a href="transacoes.html" aria-current="page">Transações</a></li>
+                <li><a href="categorias.html">Categorias</a></li>
+                <li><a href="relatorios.html">Relatórios</a></li>
+                <li><a href="metas.html">Metas</a></li>
+                <li><a href="configuracoes.html">Configurações</a></li>
+                <li><a href="ajuda.html">Ajuda</a></li>
+            </ul>
+        </nav>
+        <div class="menu-usuario">
+            <span>Usuário Demonstração</span>
+            <form><fieldset class="grupo-opcoes" disabled>
+                <button type="submit">Sair</button>
+            </fieldset></form>
+        </div>
+    </header>
+
+    <main class="conteudo" id="conteudo" tabindex="-1">
+        <div class="cabecalho-pagina">
+            <div>
+                <h1>Nova transação</h1>
+                <p class="cabecalho-pagina-contexto">Lance uma entrada (dinheiro que entrou) ou uma despesa (dinheiro que saiu).</p>
+            </div>
+        </div>
+
+        
+        <form class="cartao formulario" id="form-transacao" novalidate><fieldset class="grupo-opcoes" disabled><div class="formulario">
+
+            <fieldset class="grupo-opcoes">
+                <legend>Tipo <span class="obrigatorio">(obrigatório)</span></legend>
+                <div class="opcoes-segmento">
+                    <div class="opcao-segmento opcao-segmento--entrada">
+                        <input type="radio" id="tipo-entrada" name="tipo" value="entrada" required>
+                        <label for="tipo-entrada">Entrada</label>
+                    </div>
+                    <div class="opcao-segmento opcao-segmento--despesa">
+                        <input type="radio" id="tipo-despesa" name="tipo" value="despesa">
+                        <label for="tipo-despesa">Despesa</label>
+                    </div>
+                </div>
+                            </fieldset>
+
+            <div class="formulario-linha">
+                <div class="campo">
+                    <label for="data">Data <span class="obrigatorio">(obrigatório)</span></label>
+                    <input type="date" id="data" name="data" required min="2025-12-01" max="2026-12-14" value="2026-12-14" aria-describedby="ajuda-data">
+                                        <p class="ajuda" id="ajuda-data">Não pode ser depois de hoje.</p>
+                </div>
+                <div class="campo">
+                    <label for="valor">Valor em reais <span class="obrigatorio">(obrigatório)</span></label>
+                    <div class="campo-dinheiro">
+                        <span class="campo-dinheiro-prefixo" aria-hidden="true">R$</span>
+                        <input type="text" id="valor" name="valor" inputmode="decimal" autocomplete="off" maxlength="20" required data-valor value="" aria-describedby="ajuda-valor">
+                    </div>
+                                        <p class="ajuda" id="ajuda-valor">Exemplo: 1.234,56</p>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="categoria_id">Categoria <span class="obrigatorio">(obrigatório)</span></label>
+                <select id="categoria_id" name="categoria_id" required aria-describedby="ajuda-categoria">
+                    <option value="" selected>Escolha uma categoria</option>
+                    <optgroup label="Entradas" data-tipo="entrada"><option value="2">Encomendas</option><option value="3">Eventos e festas</option><option value="4">Outras entradas</option><option value="1">Vendas no balcão</option></optgroup><optgroup label="Despesas" data-tipo="despesa"><option value="7">Aluguel</option><option value="6">Embalagens</option><option value="8">Energia e gás</option><option value="9">Folha de pagamento</option><option value="12">Impostos e taxas</option><option value="5">Ingredientes</option><option value="11">Manutenção de equipamentos</option><option value="10">Marketing</option></optgroup>                </select>
+                                <p class="ajuda" id="ajuda-categoria">A categoria precisa ser do mesmo tipo: entrada ou despesa.</p>
+            </div>
+
+            <div class="campo">
+                <label for="descricao">Descrição</label>
+                <input type="text" id="descricao" name="descricao" maxlength="200" value="" aria-describedby="ajuda-descricao">
+                                <p class="ajuda" id="ajuda-descricao">Opcional, até 200 caracteres. Não escreva CPF nem dados bancários.</p>
+            </div>
+
+            <div class="formulario-acoes">
+                <button type="submit" class="botao botao--primario">Salvar transação</button>
+                <a class="botao" href="transacoes.html">Cancelar</a>
+            </div>
+        </div></fieldset></form>
+    </main>
+</body>
+</html>

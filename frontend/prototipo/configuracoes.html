@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Protótipo estático (T2). Na vitrine, a CSP vai em meta. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+    <title>Configurações - Doceria Exemplo — empresa fictícia</title>
+    <link rel="icon" href="../../backend/public/assets/img/icone.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../backend/public/assets/css/app.css">
+</head>
+<body class="pagina-interna">
+    <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
+    <!-- Faixa da vitrine: SÓ na vitrine estática (vitrine.ativa).
+         Na aplicação real este parágrafo não é renderizado. -->
+    <p class="faixa-demo" role="note"><strong>Demonstração somente leitura com dados fictícios.</strong> Nada aqui pode ser salvo. A versão real roda em PHP + MySQL.</p>
+
+    <header class="topo" id="topo">
+        <a class="marca" href="painel.html">
+            <span class="marca-simbolo" aria-hidden="true">D</span>
+            <span class="marca-textos">
+                <span class="marca-nome">Doceria Exemplo — empresa fictícia</span>
+                <span class="marca-sistema">Controle financeiro</span>
+            </span>
+        </a>
+        <!-- [data-alternar-menu]: começa hidden; o app.js remove o hidden,
+             põe data-menu="fechado" no .topo e alterna aria-expanded. -->
+        <button type="button" class="botao-menu" data-alternar-menu aria-controls="menu-principal" aria-expanded="false" hidden>
+            <span class="botao-menu-icone" aria-hidden="true"></span>
+            Menu
+        </button>
+        <nav class="menu" id="menu-principal" aria-label="Menu principal">
+            <ul>
+                <li><a href="painel.html">Painel</a></li>
+                <li><a href="transacoes.html">Transações</a></li>
+                <li><a href="categorias.html">Categorias</a></li>
+                <li><a href="relatorios.html">Relatórios</a></li>
+                <li><a href="metas.html">Metas</a></li>
+                <li><a href="configuracoes.html" aria-current="page">Configurações</a></li>
+                <li><a href="ajuda.html">Ajuda</a></li>
+            </ul>
+        </nav>
+        <div class="menu-usuario">
+            <span>Administrador</span>
+            <form method="post" action="logout.php">
+                <input type="hidden" name="csrf" value="">
+                <button type="submit">Sair</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="conteudo" id="conteudo" tabindex="-1">
+        <div class="cabecalho-pagina">
+            <div>
+                <h1>Configurações</h1>
+                <p class="cabecalho-pagina-contexto">Dados da empresa e senha de acesso.</p>
+            </div>
+        </div>
+
+        <div class="grade-2">
+            <form class="cartao formulario" method="post" action="configuracoes.php" id="form-empresa" aria-labelledby="titulo-empresa" novalidate>
+                <h2 id="titulo-empresa">Dados da empresa</h2>
+                <input type="hidden" name="csrf" value="">
+                <input type="hidden" name="acao" value="empresa">
+                <div class="campo">
+                    <label for="nome_empresa">Nome da empresa <span class="obrigatorio">(obrigatório)</span></label>
+                    <input type="text" id="nome_empresa" name="nome_empresa" maxlength="80" required autocomplete="organization" value="Doceria Exemplo — empresa fictícia" aria-describedby="ajuda-nome-empresa">
+                    <p class="ajuda" id="ajuda-nome-empresa">Aparece no topo das telas e nos relatórios.</p>
+                </div>
+                <div class="campo">
+                    <label for="saldo_inicial">Saldo inicial em reais <span class="obrigatorio">(obrigatório)</span></label>
+                    <div class="campo-dinheiro">
+                        <span class="campo-dinheiro-prefixo" aria-hidden="true">R$</span>
+                        <input type="text" id="saldo_inicial" name="saldo_inicial" inputmode="decimal" autocomplete="off" maxlength="21" required data-valor value="8.500,00" aria-describedby="ajuda-saldo-inicial">
+                    </div>
+                    <p class="ajuda" id="ajuda-saldo-inicial">Quanto havia em caixa na data abaixo. Se era negativo, use o sinal de menos. Exemplo: -500,00</p>
+                </div>
+                <div class="campo">
+                    <label for="data_saldo_inicial">Data do saldo inicial <span class="obrigatorio">(obrigatório)</span></label>
+                    <input type="date" id="data_saldo_inicial" name="data_saldo_inicial" required max="2026-12-10" value="2025-12-01" aria-describedby="ajuda-data-saldo">
+                    <p class="ajuda" id="ajuda-data-saldo">Transações com data anterior a esta não são aceitas.</p>
+                </div>
+                <div class="formulario-acoes">
+                    <button type="submit" class="botao botao--primario">Salvar dados da empresa</button>
+                </div>
+            </form>
+
+            <form class="cartao formulario" method="post" action="configuracoes.php" id="form-senha" aria-labelledby="titulo-senha" novalidate>
+                <h2 id="titulo-senha">Trocar senha</h2>
+                <input type="hidden" name="csrf" value="">
+                <input type="hidden" name="acao" value="senha">
+                <div class="campo">
+                    <label for="senha_atual">Senha atual <span class="obrigatorio">(obrigatório)</span></label>
+                    <input type="password" id="senha_atual" name="senha_atual" required autocomplete="current-password">
+                </div>
+                <div class="campo">
+                    <label for="nova_senha">Nova senha <span class="obrigatorio">(obrigatório)</span></label>
+                    <input type="password" id="nova_senha" name="nova_senha" required minlength="10" autocomplete="new-password" aria-describedby="ajuda-nova-senha">
+                    <p class="ajuda" id="ajuda-nova-senha">Mínimo de 10 caracteres. Uma frase curta é fácil de lembrar e difícil de adivinhar.</p>
+                </div>
+                <div class="campo">
+                    <label for="confirmacao">Repita a nova senha <span class="obrigatorio">(obrigatório)</span></label>
+                    <input type="password" id="confirmacao" name="confirmacao" required minlength="10" autocomplete="new-password">
+                </div>
+                <p class="ajuda">Depois da troca, outros aparelhos conectados saem do sistema.</p>
+                <div class="formulario-acoes">
+                    <button type="submit" class="botao botao--primario">Trocar senha</button>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039;; img-src &#039;self&#039; data:; object-src &#039;none&#039;; base-uri &#039;none&#039;; form-action &#039;none&#039;">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Metas - Doceria Exemplo — empresa fictícia</title>
+    <link rel="icon" href="assets/img/icone.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/app.css">
+    <script src="assets/js/app.js" defer></script>
+</head>
+<body class="pagina-interna">
+    <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
+    <p class="faixa-demo" role="note"><strong>Demonstração somente leitura com dados fictícios.</strong> Nada aqui pode ser salvo. A versão real roda em PHP + MySQL.</p>
+    <header class="topo" id="topo">
+        <a class="marca" href="painel.html">
+            <span class="marca-simbolo" aria-hidden="true">D</span>
+            <span class="marca-textos">
+                <span class="marca-nome">Doceria Exemplo — empresa fictícia</span>
+                <span class="marca-sistema">Controle financeiro</span>
+            </span>
+        </a>
+        <button type="button" class="botao-menu" data-alternar-menu aria-controls="menu-principal" aria-expanded="false" hidden>
+            <span class="botao-menu-icone" aria-hidden="true"></span>
+            Menu
+        </button>
+        <nav class="menu" id="menu-principal" aria-label="Menu principal">
+            <ul>
+                <li><a href="painel.html">Painel</a></li>
+                <li><a href="transacoes.html">Transações</a></li>
+                <li><a href="categorias.html">Categorias</a></li>
+                <li><a href="relatorios.html">Relatórios</a></li>
+                <li><a href="metas.html" aria-current="page">Metas</a></li>
+                <li><a href="configuracoes.html">Configurações</a></li>
+                <li><a href="ajuda.html">Ajuda</a></li>
+            </ul>
+        </nav>
+        <div class="menu-usuario">
+            <span>Usuário Demonstração</span>
+            <form><fieldset class="grupo-opcoes" disabled>
+                <button type="submit">Sair</button>
+            </fieldset></form>
+        </div>
+    </header>
+
+    <main class="conteudo" id="conteudo" tabindex="-1">
+        <div class="cabecalho-pagina">
+            <div>
+                <h1>Metas de gasto</h1>
+                <p class="cabecalho-pagina-contexto">Um limite por mês para cada categoria de despesa. O mesmo limite vale para todos os meses.</p>
+            </div>
+        </div>
+
+        <nav class="seletor-mes" aria-label="Escolher o mês">
+            <a class="botao botao--pequeno" href="metas.html">‹ Mês anterior<span class="sr-only">: novembro/2026</span></a>
+            <p class="seletor-mes-atual" aria-current="date">dezembro/2026</p>
+            <span class="botao botao--pequeno" aria-disabled="true">Próximo mês ›</span>
+        </nav>
+        <p class="filtros-aplicados">Gastos de 01/12/2026 até hoje (14/12/2026). “Atenção” a partir de 80% do limite.</p>
+
+        <form id="form-metas" class="formulario" novalidate><fieldset class="grupo-opcoes" disabled><div class="formulario">
+            <p class="ajuda" id="ajuda-limites">Exemplo: 1.500,00. Deixe o limite em branco para remover a meta da categoria.</p>
+            <ul class="lista-metas">
+                <li class="meta" data-estado="ultrapassado" id="meta-5">
+                    <div class="meta-uso">
+                        <div class="meta-cabecalho">
+                            <h3 class="meta-nome" id="meta-nome-5">Ingredientes</h3>
+                            <span class="estado-meta estado-meta--ultrapassado">Limite ultrapassado</span>
+                        </div>
+                        <progress class="meta-barra" max="100" value="100" aria-hidden="true">109%</progress>
+                        <p><strong>R$ 6.540,00</strong> de R$ 6.000,00 (109%)</p>
+                    </div>
+                    <div class="meta-limite campo">
+                        <label for="limite-5">Limite mensal em reais<span class="sr-only"> para Ingredientes</span></label>
+                        <div class="campo-dinheiro">
+                            <span class="campo-dinheiro-prefixo" aria-hidden="true">R$</span>
+                            <input type="text" id="limite-5" name="limite[5]" inputmode="decimal" autocomplete="off" maxlength="20" data-valor value="6.000,00" aria-describedby="ajuda-limites">
+                        </div>
+                                            </div>
+                </li>
+                <li class="meta" data-estado="atencao" id="meta-6">
+                    <div class="meta-uso">
+                        <div class="meta-cabecalho">
+                            <h3 class="meta-nome" id="meta-nome-6">Embalagens</h3>
+                            <span class="estado-meta estado-meta--atencao">Atenção</span>
+                        </div>
+                        <progress class="meta-barra" max="100" value="85" aria-hidden="true">85%</progress>
+                        <p><strong>R$ 680,00</strong> de R$ 800,00 (85%)</p>
+                    </div>
+                    <div class="meta-limite campo">
+                        <label for="limite-6">Limite mensal em reais<span class="sr-only"> para Embalagens</span></label>
+                        <div class="campo-dinheiro">
+                            <span class="campo-dinheiro-prefixo" aria-hidden="true">R$</span>
+                            <input type="text" id="limite-6" name="limite[6]" inputmode="decimal" autocomplete="off" maxlength="20" data-valor value="800,00" aria-describedby="ajuda-limites">
+                        </div>
+                                            </div>
+                </li>
+                <li class="meta" data-estado="dentro" id="meta-10">
+                    <div class="meta-uso">
+                        <div class="meta-cabecalho">
+                            <h3 class="meta-nome" id="meta-nome-10">Marketing</h3>
+                            <span class="estado-meta estado-meta--dentro">Dentro do limite</span>
+                        </div>
+                        <progress class="meta-barra" max="100" value="30" aria-hidden="true">30%</progress>
+                        <p><strong>R$ 150,00</strong> de R$ 500,00 (30%)</p>
+                    </div>
+                    <div class="meta-limite campo">
+                        <label for="limite-10">Limite mensal em reais<span class="sr-only"> para Marketing</span></label>
+                        <div class="campo-dinheiro">
+                            <span class="campo-dinheiro-prefixo" aria-hidden="true">R$</span>
+                            <input type="text" id="limite-10" name="limite[10]" inputmode="decimal" autocomplete="off" maxlength="20" data-valor value="500,00" aria-describedby="ajuda-limites">
+                        </div>
+                                            </div>
+                </li>
+                <li class="meta" data-estado="dentro" id="meta-8">
+                    <div class="meta-uso">
+                        <div class="meta-cabecalho">
+                            <h3 class="meta-nome" id="meta-nome-8">Energia e gás</h3>
+                            <span class="estado-meta estado-meta--dentro">Dentro do limite</span>
+                        </div>
+                        <progress class="meta-barra" max="100" value="0" aria-hidden="true">0%</progress>
+                        <p><strong>R$ 0,00</strong> de R$ 900,00 (0%)</p>
+                    </div>
+                    <div class="meta-limite campo">
+                        <label for="limite-8">Limite mensal em reais<span class="sr-only"> para Energia e gás</span></label>
+                        <div class="campo-dinheiro">
+                            <span class="campo-dinheiro-prefixo" aria-hidden="true">R$</span>
+                            <input type="text" id="limite-8" name="limite[8]" inputmode="decimal" autocomplete="off" maxlength="20" data-valor value="900,00" aria-describedby="ajuda-limites">
+                        </div>
+                                            </div>
+                </li>
+                <li class="meta" data-estado="sem-meta" id="meta-7">
+                    <div class="meta-uso">
+                        <div class="meta-cabecalho">
+                            <h3 class="meta-nome" id="meta-nome-7">Aluguel</h3>
+                            <span class="estado-meta estado-meta--sem-meta">Sem meta</span>
+                        </div>
+                        <p>Gasto em dezembro/2026: <strong>R$ 2.200,00</strong></p>
+                    </div>
+                    <div class="meta-limite campo">
+                        <label for="limite-7">Limite mensal em reais<span class="sr-only"> para Aluguel</span></label>
+                        <div class="campo-dinheiro">
+                            <span class="campo-dinheiro-prefixo" aria-hidden="true">R$</span>
+                            <input type="text" id="limite-7" name="limite[7]" inputmode="decimal" autocomplete="off" maxlength="20" data-valor value="" aria-describedby="ajuda-limites">
+                        </div>
+                                            </div>
+                </li>
+                <li class="meta" data-estado="sem-meta" id="meta-9">
+                    <div class="meta-uso">
+                        <div class="meta-cabecalho">
+                            <h3 class="meta-nome" id="meta-nome-9">Folha de pagamento</h3>
+                            <span class="estado-meta estado-meta--sem-meta">Sem meta</span>
+                        </div>
+                        <p>Gasto em dezembro/2026: <strong>R$ 0,00</strong></p>
+                    </div>
+                    <div class="meta-limite campo">
+                        <label for="limite-9">Limite mensal em reais<span class="sr-only"> para Folha de pagamento</span></label>
+                        <div class="campo-dinheiro">
+                            <span class="campo-dinheiro-prefixo" aria-hidden="true">R$</span>
+                            <input type="text" id="limite-9" name="limite[9]" inputmode="decimal" autocomplete="off" maxlength="20" data-valor value="" aria-describedby="ajuda-limites">
+                        </div>
+                                            </div>
+                </li>
+                <li class="meta" data-estado="sem-meta" id="meta-12">
+                    <div class="meta-uso">
+                        <div class="meta-cabecalho">
+                            <h3 class="meta-nome" id="meta-nome-12">Impostos e taxas</h3>
+                            <span class="estado-meta estado-meta--sem-meta">Sem meta</span>
+                        </div>
+                        <p>Gasto em dezembro/2026: <strong>R$ 0,00</strong></p>
+                    </div>
+                    <div class="meta-limite campo">
+                        <label for="limite-12">Limite mensal em reais<span class="sr-only"> para Impostos e taxas</span></label>
+                        <div class="campo-dinheiro">
+                            <span class="campo-dinheiro-prefixo" aria-hidden="true">R$</span>
+                            <input type="text" id="limite-12" name="limite[12]" inputmode="decimal" autocomplete="off" maxlength="20" data-valor value="" aria-describedby="ajuda-limites">
+                        </div>
+                                            </div>
+                </li>
+                <li class="meta" data-estado="sem-meta" id="meta-11">
+                    <div class="meta-uso">
+                        <div class="meta-cabecalho">
+                            <h3 class="meta-nome" id="meta-nome-11">Manutenção de equipamentos</h3>
+                            <span class="estado-meta estado-meta--sem-meta">Sem meta</span>
+                        </div>
+                        <p>Gasto em dezembro/2026: <strong>R$ 0,00</strong></p>
+                    </div>
+                    <div class="meta-limite campo">
+                        <label for="limite-11">Limite mensal em reais<span class="sr-only"> para Manutenção de equipamentos</span></label>
+                        <div class="campo-dinheiro">
+                            <span class="campo-dinheiro-prefixo" aria-hidden="true">R$</span>
+                            <input type="text" id="limite-11" name="limite[11]" inputmode="decimal" autocomplete="off" maxlength="20" data-valor value="" aria-describedby="ajuda-limites">
+                        </div>
+                                            </div>
+                </li>
+            </ul>
+            <div class="formulario-acoes">
+                <button type="submit" class="botao botao--primario">Salvar metas</button>
+            </div>
+        </div></fieldset></form>
+    </main>
+</body>
+</html>

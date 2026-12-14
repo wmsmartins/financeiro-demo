@@ -1,0 +1,4 @@
+# Nada em backend/ é acessível pela web, exceto backend/public/ (que tem o
+# próprio .htaccess liberando o acesso). Depende de AllowOverride habilitado.
+Require all denied
+Options -Indexes

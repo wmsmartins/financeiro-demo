@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Protótipo estático (T2). Na vitrine, a CSP vai em meta. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+    <title>Relatórios - Doceria Exemplo — empresa fictícia</title>
+    <link rel="icon" href="../../backend/public/assets/img/icone.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../backend/public/assets/css/app.css">
+</head>
+<body class="pagina-interna">
+    <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
+    <!-- Faixa da vitrine: SÓ na vitrine estática (vitrine.ativa).
+         Na aplicação real este parágrafo não é renderizado. -->
+    <p class="faixa-demo" role="note"><strong>Demonstração somente leitura com dados fictícios.</strong> Nada aqui pode ser salvo. A versão real roda em PHP + MySQL.</p>
+
+    <header class="topo" id="topo">
+        <a class="marca" href="painel.html">
+            <span class="marca-simbolo" aria-hidden="true">D</span>
+            <span class="marca-textos">
+                <span class="marca-nome">Doceria Exemplo — empresa fictícia</span>
+                <span class="marca-sistema">Controle financeiro</span>
+            </span>
+        </a>
+        <!-- [data-alternar-menu]: começa hidden; o app.js remove o hidden,
+             põe data-menu="fechado" no .topo e alterna aria-expanded. -->
+        <button type="button" class="botao-menu" data-alternar-menu aria-controls="menu-principal" aria-expanded="false" hidden>
+            <span class="botao-menu-icone" aria-hidden="true"></span>
+            Menu
+        </button>
+        <nav class="menu" id="menu-principal" aria-label="Menu principal">
+            <ul>
+                <li><a href="painel.html">Painel</a></li>
+                <li><a href="transacoes.html">Transações</a></li>
+                <li><a href="categorias.html">Categorias</a></li>
+                <li><a href="relatorios.html" aria-current="page">Relatórios</a></li>
+                <li><a href="metas.html">Metas</a></li>
+                <li><a href="configuracoes.html">Configurações</a></li>
+                <li><a href="ajuda.html">Ajuda</a></li>
+            </ul>
+        </nav>
+        <div class="menu-usuario">
+            <span>Administrador</span>
+            <form method="post" action="logout.php">
+                <input type="hidden" name="csrf" value="">
+                <button type="submit">Sair</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="conteudo" id="conteudo" tabindex="-1">
+        <div class="cabecalho-impressao">
+            <strong>Doceria Exemplo — empresa fictícia</strong><br>
+            Relatório financeiro de 01/01/2026 a 10/12/2026 · todas as categorias<br>
+            Gerado em 10/12/2026 às 14:30
+        </div>
+
+        <div class="cabecalho-pagina">
+            <div>
+                <h1>Relatórios</h1>
+                <p class="cabecalho-pagina-contexto">Totais do período e de cada categoria.</p>
+            </div>
+            <div class="acoes">
+                <a class="botao" id="exportar-csv" href="relatorio-csv.php?de=2026-01-01&amp;ate=2026-12-10">Exportar CSV<span class="sr-only"> (planilha) do período escolhido</span></a>
+                <!-- Proposta de gancho fora do padrão: [data-imprimir] começa hidden;
+                     o app.js remove o hidden e chama window.print(). -->
+                <button type="button" class="botao" data-imprimir hidden>Imprimir</button>
+            </div>
+        </div>
+
+        <form class="cartao filtros" method="get" action="relatorios.php" id="filtro-relatorio" aria-labelledby="titulo-filtro-relatorio">
+            <h2 class="sr-only" id="titulo-filtro-relatorio">Período do relatório</h2>
+            <ul class="atalhos-periodo" aria-label="Período rápido">
+                <li class="atalhos-periodo-rotulo" aria-hidden="true">Período rápido:</li>
+                <li><a class="atalho" data-periodo="mes-atual" data-de="2026-12-01" data-ate="2026-12-10" href="relatorios.php?de=2026-12-01&amp;ate=2026-12-10">Este mês</a></li>
+                <li><a class="atalho" data-periodo="mes-anterior" data-de="2026-11-01" data-ate="2026-11-30" href="relatorios.php?de=2026-11-01&amp;ate=2026-11-30">Mês passado</a></li>
+                <li><a class="atalho" data-periodo="12-meses" data-de="2026-01-01" data-ate="2026-12-10" href="relatorios.php?de=2026-01-01&amp;ate=2026-12-10" aria-current="true">Últimos 12 meses</a></li>
+                <li><a class="atalho" data-periodo="ano-atual" data-de="2026-01-01" data-ate="2026-12-10" href="relatorios.php?de=2026-01-01&amp;ate=2026-12-10">Este ano</a></li>
+            </ul>
+            <div class="filtros-campos">
+                <div class="campo">
+                    <label for="de">De</label>
+                    <input type="date" id="de" name="de" value="2026-01-01" max="2026-12-10">
+                </div>
+                <div class="campo">
+                    <label for="ate">Até</label>
+                    <input type="date" id="ate" name="ate" value="2026-12-10" max="2026-12-10">
+                </div>
+                <div class="campo campo--largo">
+                    <label for="categoria">Categoria</label>
+                    <select id="categoria" name="categoria">
+                        <option value="" selected>Todas</option>
+                        <optgroup label="Entradas" data-tipo="entrada">
+                            <option value="2">Encomendas</option>
+                            <option value="3">Eventos e festas</option>
+                            <option value="4">Outras entradas</option>
+                            <option value="1">Vendas no balcão</option>
+                        </optgroup>
+                        <optgroup label="Despesas" data-tipo="despesa">
+                            <option value="7">Aluguel</option>
+                            <option value="6">Embalagens</option>
+                            <option value="8">Energia e gás</option>
+                            <option value="9">Folha de pagamento</option>
+                            <option value="12">Impostos e taxas</option>
+                            <option value="5">Ingredientes</option>
+                            <option value="11">Manutenção de equipamentos</option>
+                            <option value="10">Marketing</option>
+                            <option value="13">Frete terceirizado (inativa)</option>
+                        </optgroup>
+                    </select>
+                </div>
+            </div>
+            <div class="formulario-acoes">
+                <button type="submit" class="botao botao--primario">Ver relatório</button>
+            </div>
+            <p class="dica-impressao">Para guardar em PDF: use Imprimir (ou Ctrl+P) e escolha “Salvar como PDF”. O CSV abre no Excel e no Google Planilhas.</p>
+        </form>
+
+        <p class="filtros-aplicados">Período: de 01/01/2026 a 10/12/2026 · todas as categorias</p>
+
+        <ul class="indicadores indicadores--3" id="totais-relatorio">
+            <li class="indicador indicador--entrada">
+                <h2 class="indicador-rotulo">Entradas no período</h2>
+                <p class="indicador-valor">R$ 370.460,85</p>
+            </li>
+            <li class="indicador indicador--despesa">
+                <h2 class="indicador-rotulo">Despesas no período</h2>
+                <p class="indicador-valor">R$ 326.984,75</p>
+            </li>
+            <li class="indicador indicador--resultado">
+                <h2 class="indicador-rotulo">Resultado no período</h2>
+                <p class="indicador-valor">+ R$ 43.476,10</p>
+                <p class="indicador-apoio">Entradas menos despesas</p>
+            </li>
+        </ul>
+
+        <section class="cartao secao" aria-labelledby="titulo-rel-entradas">
+            <h2 id="titulo-rel-entradas">Entradas por categoria</h2>
+            <div class="tabela-rolagem">
+                <table class="tabela">
+                    <thead>
+                        <tr><th scope="col">Categoria</th><th scope="col" class="col-numero">Total</th><th scope="col" class="col-numero">% das entradas</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Vendas no balcão</th><td class="col-numero">R$ 292.104,50</td><td class="col-numero">78,8%</td></tr>
+                        <tr><th scope="row">Encomendas</th><td class="col-numero">R$ 41.301,10</td><td class="col-numero">11,1%</td></tr>
+                        <tr><th scope="row">Eventos e festas</th><td class="col-numero">R$ 32.155,25</td><td class="col-numero">8,7%</td></tr>
+                        <tr><th scope="row">Outras entradas</th><td class="col-numero">R$ 4.900,00</td><td class="col-numero">1,3%</td></tr>
+                    </tbody>
+                    <tfoot>
+                        <tr><th scope="row">Total</th><td class="col-numero">R$ 370.460,85</td><td class="col-numero">100%</td></tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <section class="cartao secao" aria-labelledby="titulo-rel-despesas">
+            <h2 id="titulo-rel-despesas">Despesas por categoria</h2>
+            <div class="tabela-rolagem">
+                <table class="tabela">
+                    <thead>
+                        <tr><th scope="col">Categoria</th><th scope="col" class="col-numero">Total</th><th scope="col" class="col-numero">% das despesas</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Ingredientes</th><td class="col-numero">R$ 118.700,40</td><td class="col-numero">36,3%</td></tr>
+                        <tr><th scope="row">Folha de pagamento</th><td class="col-numero">R$ 86.400,00</td><td class="col-numero">26,4%</td></tr>
+                        <tr><th scope="row">Aluguel</th><td class="col-numero">R$ 26.400,00</td><td class="col-numero">8,1%</td></tr>
+                        <tr><th scope="row">Embalagens</th><td class="col-numero">R$ 22.150,30</td><td class="col-numero">6,8%</td></tr>
+                        <tr><th scope="row">Energia e gás</th><td class="col-numero">R$ 19.035,10</td><td class="col-numero">5,8%</td></tr>
+                        <tr><th scope="row">Impostos e taxas</th><td class="col-numero">R$ 34.200,75</td><td class="col-numero">10,5%</td></tr>
+                        <tr><th scope="row">Marketing</th><td class="col-numero">R$ 11.000,00</td><td class="col-numero">3,4%</td></tr>
+                        <tr><th scope="row">Manutenção de equipamentos</th><td class="col-numero">R$ 6.898,20</td><td class="col-numero">2,1%</td></tr>
+                        <tr><th scope="row">Frete terceirizado (inativa)</th><td class="col-numero">R$ 2.200,00</td><td class="col-numero">0,7%</td></tr>
+                    </tbody>
+                    <tfoot>
+                        <tr><th scope="row">Total</th><td class="col-numero">R$ 326.984,75</td><td class="col-numero">100%</td></tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+        <p class="grafico-nota">Categoria inativa continua no relatório para não esconder lançamentos antigos. Percentuais arredondados para uma casa decimal.</p>
+    </main>
+</body>
+</html>

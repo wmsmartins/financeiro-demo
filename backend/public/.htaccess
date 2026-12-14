@@ -1,0 +1,24 @@
+# Única pasta servida pela web. Anula o "Require all denied" herdado de
+# backend/ e da raiz do projeto. Defesa em profundidade:
+# os cabeçalhos de segurança e a CSP saem do PHP (bootstrap.php) e não
+# dependem deste arquivo.
+Require all granted
+Options -Indexes
+DirectoryIndex index.php
+
+# _raiz.php só é incluído pelas páginas; acesso direto não tem utilidade.
+<Files "_raiz.php">
+    Require all denied
+</Files>
+
+# Arquivos que nunca deveriam estar aqui (backup, dump, log, documentação,
+# configuração) ficam negados mesmo se alguém os copiar por engano.
+<FilesMatch "(?i)(\.(sql|bak|old|orig|swp|log|md|ini|dist|lock)|~|^error_log|^\.git.*|^\.env.*|^composer\.(json|lock))$">
+    Require all denied
+</FilesMatch>
+
+# Estende o nosniff aos arquivos estáticos (CSS, JS) quando o mod_headers
+# está ativo. "set" substitui o valor vindo do PHP, sem duplicar.
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>

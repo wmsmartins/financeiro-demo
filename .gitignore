@@ -1,0 +1,42 @@
+# Configuração local (contém credenciais do banco) - nunca versionar
+backend/config/config.php
+backend/config/*.local.php
+.env
+.env.*
+
+# Referência privada (nunca publicar)
+docs/referencia/
+
+# Dependências e artefatos
+vendor/
+node_modules/
+*.log
+*.tmp
+
+# Ferramentas locais
+.claude/
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+
+# Sessões e logs locais 
+var/
+backend/var/
+*.sql.bak
+vitrine/**/*.php
+
+# Documentos internos (nunca publicar)
+docs/plano-*.md
+docs/parecer-*.md
+docs/PUBLICAR.md
+docs/internos/
+testes/relatorio-qa-*.md
+testes/evidencias/
+testes/**/*.log
+
+# Segurança extra
+*.pem
+*.key
+*.sql.gz
+*.zip

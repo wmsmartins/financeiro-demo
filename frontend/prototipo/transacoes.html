@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Protótipo estático (T2). Na vitrine, a CSP vai em meta. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+    <title>Transações - Doceria Exemplo — empresa fictícia</title>
+    <link rel="icon" href="../../backend/public/assets/img/icone.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../backend/public/assets/css/app.css">
+</head>
+<body class="pagina-interna">
+    <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
+    <!-- Faixa da vitrine: SÓ na vitrine estática (vitrine.ativa).
+         Na aplicação real este parágrafo não é renderizado. -->
+    <p class="faixa-demo" role="note"><strong>Demonstração somente leitura com dados fictícios.</strong> Nada aqui pode ser salvo. A versão real roda em PHP + MySQL.</p>
+
+    <header class="topo" id="topo">
+        <a class="marca" href="painel.html">
+            <span class="marca-simbolo" aria-hidden="true">D</span>
+            <span class="marca-textos">
+                <span class="marca-nome">Doceria Exemplo — empresa fictícia</span>
+                <span class="marca-sistema">Controle financeiro</span>
+            </span>
+        </a>
+        <!-- [data-alternar-menu]: começa hidden; o app.js remove o hidden,
+             põe data-menu="fechado" no .topo e alterna aria-expanded. -->
+        <button type="button" class="botao-menu" data-alternar-menu aria-controls="menu-principal" aria-expanded="false" hidden>
+            <span class="botao-menu-icone" aria-hidden="true"></span>
+            Menu
+        </button>
+        <nav class="menu" id="menu-principal" aria-label="Menu principal">
+            <ul>
+                <li><a href="painel.html">Painel</a></li>
+                <li><a href="transacoes.html" aria-current="page">Transações</a></li>
+                <li><a href="categorias.html">Categorias</a></li>
+                <li><a href="relatorios.html">Relatórios</a></li>
+                <li><a href="metas.html">Metas</a></li>
+                <li><a href="configuracoes.html">Configurações</a></li>
+                <li><a href="ajuda.html">Ajuda</a></li>
+            </ul>
+        </nav>
+        <div class="menu-usuario">
+            <span>Administrador</span>
+            <form method="post" action="logout.php">
+                <input type="hidden" name="csrf" value="">
+                <button type="submit">Sair</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="conteudo" id="conteudo" tabindex="-1">
+        <div class="cabecalho-pagina">
+            <div>
+                <h1>Transações</h1>
+                <p class="cabecalho-pagina-contexto">Tudo o que entrou e saiu do caixa.</p>
+            </div>
+            <div class="acoes">
+                <a class="botao botao--primario" href="transacao.html">Nova transação</a>
+            </div>
+        </div>
+
+        <form class="cartao filtros" method="get" action="transacoes.php" id="filtro-transacoes" role="search" aria-labelledby="titulo-filtros">
+            <h2 class="sr-only" id="titulo-filtros">Filtrar transações</h2>
+            <ul class="atalhos-periodo" aria-label="Período rápido">
+                <li class="atalhos-periodo-rotulo" aria-hidden="true">Período rápido:</li>
+                <li><a class="atalho" data-periodo="mes-atual" data-de="2026-12-01" data-ate="2026-12-10" href="transacoes.php?de=2026-12-01&amp;ate=2026-12-10">Este mês</a></li>
+                <li><a class="atalho" data-periodo="mes-anterior" data-de="2026-11-01" data-ate="2026-11-30" href="transacoes.php?de=2026-11-01&amp;ate=2026-11-30">Mês passado</a></li>
+                <li><a class="atalho" data-periodo="12-meses" data-de="2026-01-01" data-ate="2026-12-10" href="transacoes.php?de=2026-01-01&amp;ate=2026-12-10" aria-current="true">Últimos 12 meses</a></li>
+                <li><a class="atalho" data-periodo="ano-atual" data-de="2026-01-01" data-ate="2026-12-10" href="transacoes.php?de=2026-01-01&amp;ate=2026-12-10">Este ano</a></li>
+            </ul>
+            <div class="filtros-campos">
+                <div class="campo">
+                    <label for="de">De</label>
+                    <input type="date" id="de" name="de" value="2026-01-01" max="2026-12-10">
+                </div>
+                <div class="campo">
+                    <label for="ate">Até</label>
+                    <input type="date" id="ate" name="ate" value="2026-12-10" max="2026-12-10">
+                </div>
+                <div class="campo">
+                    <label for="tipo">Tipo</label>
+                    <select id="tipo" name="tipo">
+                        <option value="todos" selected>Todos</option>
+                        <option value="entrada">Entradas</option>
+                        <option value="despesa">Despesas</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="categoria">Categoria</label>
+                    <select id="categoria" name="categoria">
+                        <option value="" selected>Todas</option>
+                        <optgroup label="Entradas" data-tipo="entrada">
+                            <option value="2">Encomendas</option>
+                            <option value="3">Eventos e festas</option>
+                            <option value="4">Outras entradas</option>
+                            <option value="1">Vendas no balcão</option>
+                        </optgroup>
+                        <optgroup label="Despesas" data-tipo="despesa">
+                            <option value="7">Aluguel</option>
+                            <option value="6">Embalagens</option>
+                            <option value="8">Energia e gás</option>
+                            <option value="9">Folha de pagamento</option>
+                            <option value="12">Impostos e taxas</option>
+                            <option value="5">Ingredientes</option>
+                            <option value="11">Manutenção de equipamentos</option>
+                            <option value="10">Marketing</option>
+                            <option value="13">Frete terceirizado (inativa)</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="campo campo--largo">
+                    <label for="q">Buscar na descrição</label>
+                    <input type="search" id="q" name="q" maxlength="100" value="" aria-describedby="ajuda-q">
+                    <p class="ajuda" id="ajuda-q">Digite parte do texto. Exemplo: aluguel</p>
+                </div>
+            </div>
+            <div class="formulario-acoes">
+                <button type="submit" class="botao botao--primario">Filtrar</button>
+                <a class="botao" href="transacoes.php">Limpar filtros</a>
+            </div>
+        </form>
+
+        <p class="filtros-aplicados" id="filtros-aplicados">Mostrando: de 01/01/2026 a 10/12/2026 · todos os tipos · todas as categorias</p>
+
+        <dl class="totais-filtro" id="totais-filtro" aria-label="Totais do filtro">
+            <div><dt>Transações</dt><dd>412</dd></div>
+            <div><dt>Entradas</dt><dd class="valor--entrada">R$ 370.460,85</dd></div>
+            <div><dt>Despesas</dt><dd class="valor--despesa">R$ 326.984,75</dd></div>
+            <div><dt>Resultado</dt><dd>+ R$ 43.476,10</dd></div>
+        </dl>
+
+        <!-- Protótipo: 12 das 20 linhas da página 1 (20 por página). -->
+        <div class="tabela-rolagem">
+            <table class="tabela tabela-responsiva" id="tabela-transacoes">
+                <caption class="sr-only">Transações de 01/01/2026 a 10/12/2026, página 1 de 21</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Data</th>
+                        <th scope="col">Descrição</th>
+                        <th scope="col">Categoria</th>
+                        <th scope="col">Tipo</th>
+                        <th scope="col" class="col-numero">Valor</th>
+                        <th scope="col" class="col-acoes"><span class="sr-only">Ações</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td data-rotulo="Data" class="numero">06/12/2026</td>
+                        <td class="col-descricao descricao-transacao">Mesa de doces para evento</td>
+                        <td data-rotulo="Categoria">Eventos e festas</td>
+                        <td data-rotulo="Tipo"><span class="etiqueta etiqueta--entrada">Entrada</span></td>
+                        <td class="col-numero"><span class="valor valor--entrada">+ R$ 1.900,00</span></td>
+                        <td class="col-acoes"><a class="botao botao--pequeno" href="transacao-editar.html?id=131&amp;voltar=...">Editar<span class="sr-only">: Mesa de doces para evento, 06/12/2026</span></a></td>
+                    </tr>
+                    <tr>
+                        <td data-rotulo="Data" class="numero">06/12/2026</td>
+                        <td class="col-descricao descricao-transacao">Vendas no balcão</td>
+                        <td data-rotulo="Categoria">Vendas no balcão</td>
+                        <td data-rotulo="Tipo"><span class="etiqueta etiqueta--entrada">Entrada</span></td>
+                        <td class="col-numero"><span class="valor valor--entrada">+ R$ 1.350,00</span></td>
+                        <td class="col-acoes"><a class="botao botao--pequeno" href="transacao-editar.html?id=130&amp;voltar=...">Editar<span class="sr-only">: Vendas no balcão, 06/12/2026</span></a></td>
+                    </tr>
+                    <tr>
+                        <td data-rotulo="Data" class="numero">05/12/2026</td>
+                        <td class="col-descricao descricao-transacao">Aluguel da loja</td>
+                        <td data-rotulo="Categoria">Aluguel</td>
+                        <td data-rotulo="Tipo"><span class="etiqueta etiqueta--despesa">Despesa</span></td>
+                        <td class="col-numero"><span class="valor valor--despesa">− R$ 2.200,00</span></td>
+                        <td class="col-acoes"><a class="botao botao--pequeno" href="transacao-editar.html?id=129&amp;voltar=...">Editar<span class="sr-only">: Aluguel da loja, 05/12/2026</span></a></td>
+                    </tr>
+                    <tr>
+                        <td data-rotulo="Data" class="numero">05/12/2026</td>
+                        <td class="col-descricao descricao-transacao">Vendas no balcão</td>
+                        <td data-rotulo="Categoria">Vendas no balcão</td>
+                        <td data-rotulo="Tipo"><span class="etiqueta etiqueta--entrada">Entrada</span></td>
+                        <td class="col-numero"><span class="valor valor--entrada">+ R$ 1.402,30</span></td>
+                        <td class="col-acoes"><a class="botao botao--pequeno" href="transacao-editar.html?id=128&amp;voltar=...">Editar<span class="sr-only">: Vendas no balcão, 05/12/2026</span></a></td>
+                    </tr>
+                    <tr>
+                        <td data-rotulo="Data" class="numero">04/12/2026</td>
+                        <td class="col-descricao descricao-transacao">Compra de chocolate e laticínios</td>
+                        <td data-rotulo="Categoria">Ingredientes</td>
+                        <td data-rotulo="Tipo"><span class="etiqueta etiqueta--despesa">Despesa</span></td>
+                        <td class="col-numero"><span class="valor valor--despesa">− R$ 3.340,00</span></td>
+                        <td class="col-acoes"><a class="botao botao--pequeno" href="transacao-editar.html?id=127&amp;voltar=...">Editar<span class="sr-only">: Compra de chocolate e laticínios, 04/12/2026</span></a></td>
+                    </tr>
+                    <tr>
+                        <td data-rotulo="Data" class="numero">04/12/2026</td>
+                        <td class="col-descricao descricao-transacao">Encomenda de doces para festa</td>
+                        <td data-rotulo="Categoria">Encomendas</td>
+                        <td data-rotulo="Tipo"><span class="etiqueta etiqueta--entrada">Entrada</span></td>
+                        <td class="col-numero"><span class="valor valor--entrada">+ R$ 720,00</span></td>
+                        <td class="col-acoes"><a class="botao botao--pequeno" href="transacao-editar.html?id=126&amp;voltar=...">Editar<span class="sr-only">: Encomenda de doces para festa, 04/12/2026</span></a></td>
+                    </tr>
+                    <tr>
+                        <td data-rotulo="Data" class="numero">03/12/2026</td>
+                        <td class="col-descricao descricao-transacao">Caixas e fitas</td>
+                        <td data-rotulo="Categoria">Embalagens</td>
+                        <td data-rotulo="Tipo"><span class="etiqueta etiqueta--despesa">Despesa</span></td>
+                        <td class="col-numero"><span class="valor valor--despesa">− R$ 680,00</span></td>
+                        <td class="col-acoes"><a class="botao botao--pequeno" href="transacao-editar.html?id=125&amp;voltar=...">Editar<span class="sr-only">: Caixas e fitas, 03/12/2026</span></a></td>
+                    </tr>
+                    <tr>
+                        <td data-rotulo="Data" class="numero">03/12/2026</td>
+                        <td class="col-descricao descricao-transacao">Vendas no balcão</td>
+                        <td data-rotulo="Categoria">Vendas no balcão</td>
+                        <td data-rotulo="Tipo"><span class="etiqueta etiqueta--entrada">Entrada</span></td>
+                        <td class="col-numero"><span class="valor valor--entrada">+ R$ 1.195,40</span></td>
+                        <td class="col-acoes"><a class="botao botao--pequeno" href="transacao-editar.html?id=124&amp;voltar=...">Editar<span class="sr-only">: Vendas no balcão, 03/12/2026</span></a></td>
+                    </tr>
+                    <tr>
+                        <td data-rotulo="Data" class="numero">02/12/2026</td>
+                        <td class="col-descricao descricao-transacao">Impulsionamento em redes sociais</td>
+                        <td data-rotulo="Categoria">Marketing</td>
+                        <td data-rotulo="Tipo"><span class="etiqueta etiqueta--despesa">Despesa</span></td>
+                        <td class="col-numero"><span class="valor valor--despesa">− R$ 150,00</span></td>
+                        <td class="col-acoes"><a class="botao botao--pequeno" href="transacao-editar.html?id=123&amp;voltar=...">Editar<span class="sr-only">: Impulsionamento em redes sociais, 02/12/2026</span></a></td>
+                    </tr>
+                    <tr>
+                        <td data-rotulo="Data" class="numero">02/12/2026</td>
+                        <td class="col-descricao descricao-transacao">Encomenda de bolo de aniversário</td>
+                        <td data-rotulo="Categoria">Encomendas</td>
+                        <td data-rotulo="Tipo"><span class="etiqueta etiqueta--entrada">Entrada</span></td>
+                        <td class="col-numero"><span class="valor valor--entrada">+ R$ 690,00</span></td>
+                        <td class="col-acoes"><a class="botao botao--pequeno" href="transacao-editar.html?id=122&amp;voltar=...">Editar<span class="sr-only">: Encomenda de bolo de aniversário, 02/12/2026</span></a></td>
+                    </tr>
+                    <tr>
+                        <td data-rotulo="Data" class="numero">02/12/2026</td>
+                        <td class="col-descricao descricao-transacao">Vendas no balcão</td>
+                        <td data-rotulo="Categoria">Vendas no balcão</td>
+                        <td data-rotulo="Tipo"><span class="etiqueta etiqueta--entrada">Entrada</span></td>
+                        <td class="col-numero"><span class="valor valor--entrada">+ R$ 1.310,00</span></td>
+                        <td class="col-acoes"><a class="botao botao--pequeno" href="transacao-editar.html?id=121&amp;voltar=...">Editar<span class="sr-only">: Vendas no balcão, 02/12/2026</span></a></td>
+                    </tr>
+                    <tr>
+                        <td data-rotulo="Data" class="numero">01/12/2026</td>
+                        <td class="col-descricao descricao-transacao">Vendas no balcão</td>
+                        <td data-rotulo="Categoria">Vendas no balcão</td>
+                        <td data-rotulo="Tipo"><span class="etiqueta etiqueta--entrada">Entrada</span></td>
+                        <td class="col-numero"><span class="valor valor--entrada">+ R$ 1.280,50</span></td>
+                        <td class="col-acoes"><a class="botao botao--pequeno" href="transacao-editar.html?id=120&amp;voltar=...">Editar<span class="sr-only">: Vendas no balcão, 01/12/2026</span></a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <nav class="paginacao" aria-label="Paginação das transações">
+            <ul>
+                <li><span class="paginacao-desabilitado">Anterior</span></li>
+                <li><span aria-current="page"><span class="sr-only">Página </span>1</span></li>
+                <li><a href="transacoes.php?de=2026-01-01&amp;ate=2026-12-10&amp;pagina=2"><span class="sr-only">Página </span>2</a></li>
+                <li><a href="transacoes.php?de=2026-01-01&amp;ate=2026-12-10&amp;pagina=3"><span class="sr-only">Página </span>3</a></li>
+                <li aria-hidden="true">…</li>
+                <li><a href="transacoes.php?de=2026-01-01&amp;ate=2026-12-10&amp;pagina=21"><span class="sr-only">Página </span>21</a></li>
+                <li><a href="transacoes.php?de=2026-01-01&amp;ate=2026-12-10&amp;pagina=2" rel="next">Próxima</a></li>
+            </ul>
+            <p class="paginacao-resumo">Página 1 de 21 · 412 transações</p>
+        </nav>
+    </main>
+</body>
+</html>

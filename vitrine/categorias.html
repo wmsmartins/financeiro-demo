@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039;; img-src &#039;self&#039; data:; object-src &#039;none&#039;; base-uri &#039;none&#039;; form-action &#039;none&#039;">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Categorias - Doceria Exemplo — empresa fictícia</title>
+    <link rel="icon" href="assets/img/icone.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/app.css">
+    <script src="assets/js/app.js" defer></script>
+</head>
+<body class="pagina-interna">
+    <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
+    <p class="faixa-demo" role="note"><strong>Demonstração somente leitura com dados fictícios.</strong> Nada aqui pode ser salvo. A versão real roda em PHP + MySQL.</p>
+    <header class="topo" id="topo">
+        <a class="marca" href="painel.html">
+            <span class="marca-simbolo" aria-hidden="true">D</span>
+            <span class="marca-textos">
+                <span class="marca-nome">Doceria Exemplo — empresa fictícia</span>
+                <span class="marca-sistema">Controle financeiro</span>
+            </span>
+        </a>
+        <button type="button" class="botao-menu" data-alternar-menu aria-controls="menu-principal" aria-expanded="false" hidden>
+            <span class="botao-menu-icone" aria-hidden="true"></span>
+            Menu
+        </button>
+        <nav class="menu" id="menu-principal" aria-label="Menu principal">
+            <ul>
+                <li><a href="painel.html">Painel</a></li>
+                <li><a href="transacoes.html">Transações</a></li>
+                <li><a href="categorias.html" aria-current="page">Categorias</a></li>
+                <li><a href="relatorios.html">Relatórios</a></li>
+                <li><a href="metas.html">Metas</a></li>
+                <li><a href="configuracoes.html">Configurações</a></li>
+                <li><a href="ajuda.html">Ajuda</a></li>
+            </ul>
+        </nav>
+        <div class="menu-usuario">
+            <span>Usuário Demonstração</span>
+            <form><fieldset class="grupo-opcoes" disabled>
+                <button type="submit">Sair</button>
+            </fieldset></form>
+        </div>
+    </header>
+
+    <main class="conteudo" id="conteudo" tabindex="-1">
+        <div class="cabecalho-pagina">
+            <div>
+                <h1>Categorias</h1>
+                <p class="cabecalho-pagina-contexto">Organize as entradas e despesas. Categoria com transações não pode ser excluída: desative-a. Categoria inativa some do formulário de nova transação, mas continua nos filtros e relatórios.</p>
+            </div>
+        </div>
+
+        <form class="cartao formulario" id="form-nova-categoria" aria-labelledby="titulo-nova-categoria" novalidate><fieldset class="grupo-opcoes" disabled><div class="formulario">
+            <h2 id="titulo-nova-categoria">Nova categoria</h2>
+            <div class="formulario-linha">
+                <div class="campo">
+                    <label for="nova-nome">Nome <span class="obrigatorio">(obrigatório)</span></label>
+                    <input type="text" id="nova-nome" name="nome" maxlength="60" required value="">
+                                    </div>
+                <fieldset class="grupo-opcoes">
+                    <legend>Tipo <span class="obrigatorio">(obrigatório)</span></legend>
+                    <div class="opcoes-segmento">
+                        <div class="opcao-segmento opcao-segmento--entrada">
+                            <input type="radio" id="nova-tipo-entrada" name="tipo" value="entrada" required>
+                            <label for="nova-tipo-entrada">Entrada</label>
+                        </div>
+                        <div class="opcao-segmento opcao-segmento--despesa">
+                            <input type="radio" id="nova-tipo-despesa" name="tipo" value="despesa">
+                            <label for="nova-tipo-despesa">Despesa</label>
+                        </div>
+                    </div>
+                                    </fieldset>
+            </div>
+            <div class="formulario-acoes">
+                <button type="submit" class="botao botao--primario">Criar categoria</button>
+            </div>
+        </div></fieldset></form>
+
+        <div class="secao">
+            <section class="cartao secao" aria-labelledby="titulo-cat-entrada">
+                <h2 id="titulo-cat-entrada">Categorias de entrada</h2>
+                <table class="tabela tabela-responsiva">
+                    <thead>
+                        <tr><th scope="col">Nome</th><th scope="col">Situação</th><th scope="col">Transações</th><th scope="col" class="col-acoes"><span class="sr-only">Ações</span></th></tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td class="col-descricao">Encomendas</td>
+                        <td data-rotulo="Situação"><span class="etiqueta etiqueta--ativa">Ativa</span></td>
+                        <td data-rotulo="Transações" class="numero">62</td>
+                        <td class="col-acoes">
+                            <details class="renomear">
+                                <summary class="botao botao--pequeno">Renomear<span class="sr-only"> Encomendas</span></summary>
+                                <form class="formulario formulario--renomear"><fieldset class="grupo-opcoes" disabled><div class="formulario">
+                                    <div class="campo">
+                                        <label for="nome-2">Novo nome</label>
+                                        <input type="text" id="nome-2" name="nome" maxlength="60" required value="Encomendas">
+                                    </div>
+                                    <button type="submit" class="botao botao--primario botao--pequeno">Salvar nome</button>
+                                </div></fieldset></form>
+                            </details>
+                            <form><fieldset class="grupo-opcoes" disabled>
+                                <button type="submit" class="botao botao--pequeno">Desativar<span class="sr-only"> Encomendas</span></button>
+                            </fieldset></form>
+                            <form data-confirmar="Excluir a categoria “Encomendas”? Esta ação não pode ser desfeita."><fieldset class="grupo-opcoes" disabled>
+                                <button type="submit" class="botao botao--pequeno botao--perigo">Excluir<span class="sr-only"> Encomendas</span></button>
+                            </fieldset></form>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-descricao">Eventos e festas</td>
+                        <td data-rotulo="Situação"><span class="etiqueta etiqueta--ativa">Ativa</span></td>
+                        <td data-rotulo="Transações" class="numero">19</td>
+                        <td class="col-acoes">
+                            <details class="renomear">
+                                <summary class="botao botao--pequeno">Renomear<span class="sr-only"> Eventos e festas</span></summary>
+                                <form class="formulario formulario--renomear"><fieldset class="grupo-opcoes" disabled><div class="formulario">
+                                    <div class="campo">
+                                        <label for="nome-3">Novo nome</label>
+                                        <input type="text" id="nome-3" name="nome" maxlength="60" required value="Eventos e festas">
+                                    </div>
+                                    <button type="submit" class="botao botao--primario botao--pequeno">Salvar nome</button>
+                                </div></fieldset></form>
+                            </details>
+                            <form><fieldset class="grupo-opcoes" disabled>
+                                <button type="submit" class="botao botao--pequeno">Desativar<span class="sr-only"> Eventos e festas</span></button>
+                            </fieldset></form>
+                            <form data-confirmar="Excluir a categoria “Eventos e festas”? Esta ação não pode ser desfeita."><fieldset class="grupo-opcoes" disabled>
+                                <button type="submit" class="botao botao--pequeno botao--perigo">Excluir<span class="sr-only"> Eventos e festas</span></button>
+                            </fieldset></form>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-descricao">Outras entradas</td>
+                        <td data-rotulo="Situação"><span class="etiqueta etiqueta--ativa">Ativa</span></td>
+                        <td data-rotulo="Transações" class="numero">5</td>
+                        <td class="col-acoes">
+                            <details class="renomear">
+                                <summary class="botao botao--pequeno">Renomear<span class="sr-only"> Outras entradas</span></summary>
+                                <form class="formulario formulario--renomear"><fieldset class="grupo-opcoes" disabled><div class="formulario">
+                                    <div class="campo">
+                                        <label for="nome-4">Novo nome</label>
+                                        <input type="text" id="nome-4" name="nome" maxlength="60" required value="Outras entradas">
+                                    </div>
+                                    <button type="submit" class="botao botao--primario botao--pequeno">Salvar nome</button>
+                                </div></fieldset></form>
+                            </details>
+                            <form><fieldset class="grupo-opcoes" disabled>
+                                <button type="submit" class="botao botao--pequeno">Desativar<span class="sr-only"> Outras entradas</span></button>
+                            </fieldset></form>
+                            <form data-confirmar="Excluir a categoria “Outras entradas”? Esta ação não pode ser desfeita."><fieldset class="grupo-opcoes" disabled>
+                                <button type="submit" class="botao botao--pequeno botao--perigo">Excluir<span class="sr-only"> Outras entradas</span></button>
+                            </fieldset></form>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-descricao">Vendas no balcão</td>
+                        <td data-rotulo="Situação"><span class="etiqueta etiqueta--ativa">Ativa</span></td>
+                        <td data-rotulo="Transações" class="numero">101</td>
+                        <td class="col-acoes">
+                            <details class="renomear">
+                                <summary class="botao botao--pequeno">Renomear<span class="sr-only"> Vendas no balcão</span></summary>
+                                <form class="formulario formulario--renomear"><fieldset class="grupo-opcoes" disabled><div class="formulario">
+                                    <div class="campo">
+                                        <label for="nome-1">Novo nome</label>
+                                        <input type="text" id="nome-1" name="nome" maxlength="60" required value="Vendas no balcão">
+                                    </div>
+                                    <button type="submit" class="botao botao--primario botao--pequeno">Salvar nome</button>
+                                </div></fieldset></form>
+                            </details>
+                            <form><fieldset class="grupo-opcoes" disabled>
+                                <button type="submit" class="botao botao--pequeno">Desativar<span class="sr-only"> Vendas no balcão</span></button>
+                            </fieldset></form>
+                            <form data-confirmar="Excluir a categoria “Vendas no balcão”? Esta ação não pode ser desfeita."><fieldset class="grupo-opcoes" disabled>
+                                <button type="submit" class="botao botao--pequeno botao--perigo">Excluir<span class="sr-only"> Vendas no balcão</span></button>
+                            </fieldset></form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </section>
+            <section class="cartao secao" aria-labelledby="titulo-cat-despesa">
+                <h2 id="titulo-cat-despesa">Categorias de despesa</h2>
+                <table class="tabela tabela-responsiva">
+                    <thead>
+                        <tr><th scope="col">Nome</th><th scope="col">Situação</th><th scope="col">Transações</th><th scope="col" class="col-acoes"><span class="sr-only">Ações</span></th></tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td class="col-descricao">Aluguel</td>
+                        <td data-rotulo="Situação"><span class="etiqueta etiqueta--ativa">Ativa</span></td>
+                        <td data-rotulo="Transações" class="numero">13</td>
+                        <td class="col-acoes">
+                            <details class="renomear">
+                                <summary class="botao botao--pequeno">Renomear<span class="sr-only"> Aluguel</span></summary>
+                                <form class="formulario formulario--renomear"><fieldset class="grupo-opcoes" disabled><div class="formulario">
+                                    <div class="campo">
+                                        <label for="nome-7">Novo nome</label>
+                                        <input type="text" id="nome-7" name="nome" maxlength="60" required value="Aluguel">
+                                    </div>
+                                    <button type="submit" class="botao botao--primario botao--pequeno">Salvar nome</button>
+                                </div></fieldset></form>
+                            </details>
+                            <form><fieldset class="grupo-opcoes" disabled>
+                                <button type="submit" class="botao botao--pequeno">Desativar<span class="sr-only"> Aluguel</span></button>
+                            </fieldset></form>
+                            <form data-confirmar="Excluir a categoria “Aluguel”? Esta ação não pode ser desfeita."><fieldset class="grupo-opcoes" disabled>
+                                <button type="submit" class="botao botao--pequeno botao--perigo">Excluir<span class="sr-only"> Aluguel</span></button>
+                            </fieldset></form>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-descricao">Embalagens</td>
+                        <td data-rotulo="Situação"><span class="etiqueta etiqueta--ativa">Ativa</span></td>
+                        <td data-rotulo="Transações" class="numero">25</td>
+                        <td class="col-acoes">
+                            <details class="renomear">
+                                <summary class="botao botao--pequeno">Renomear<span class="sr-only"> Embalagens</span></summary>
+                                <form class="formulario formulario--renomear"><fieldset class="grupo-opcoes" disabled><div class="formulario">
+                                    <div class="campo">
+                                        <label for="nome-6">Novo nome</label>
+                                        <input type="text" id="nome-6" name="nome" maxlength="60" required value="Embalagens">
+                                    </div>
+                                    <button type="submit" class="botao botao--primario botao--pequeno">Salvar nome</button>
+                                </div></fieldset></form>
+                            </details>
+                            <form><fieldset class="grupo-opcoes" disabled>
+                                <button type="submit" class="botao botao--pequeno">Desativar<span class="sr-only"> Embalagens</span></button>
+                            </fieldset></form>
+                            <form data-confirmar="Excluir a categoria “Embalagens”? Esta ação não pode ser desfeita."><fieldset class="grupo-opcoes" disabled>
+                                <button type="submit" class="botao botao--pequeno botao--perigo">Excluir<span class="sr-only"> Embalagens</span></button>
+                            </fieldset></form>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-descricao">Energia e gás</td>
+                        <td data-rotulo="Situação"><span class="etiqueta etiqueta--ativa">Ativa</span></td>
+                        <td data-rotulo="Transações" class="numero">24</td>
+                        <td class="col-acoes">
+                            <details class="renomear">
+                                <summary class="botao botao--pequeno">Renomear<span class="sr-only"> Energia e gás</span></summary>
+                                <form class="formulario formulario--renomear"><fieldset class="grupo-opcoes" disabled><div class="formulario">
+                                    <div class="campo">
+                                        <label for="nome-8">Novo nome</label>
+                                        <input type="text" id="nome-8" name="nome" maxlength="60" required value="Energia e gás">
+                                    </div>
+                                    <button type="submit" class="botao botao--primario botao--pequeno">Salvar nome</button>
+                                </div></fieldset></form>
+                            </details>
+                            <form><fieldset class="grupo-opcoes" disabled>
+                                <button type="submit" class="botao botao--pequeno">Desativar<span class="sr-only"> Energia e gás</span></button>
+                            </fieldset></form>
+                            <form data-confirmar="Excluir a categoria “Energia e gás”? Esta ação não pode ser desfeita."><fieldset class="grupo-opcoes" disabled>
+                                <button type="submit" class="botao botao--pequeno botao--perigo">Excluir<span class="sr-only"> Energia e gás</span></button>
+                            </fieldset></form>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-descricao">Folha de pagamento</td>
+                        <td data-rotulo="Situação"><span class="etiqueta etiqueta--ativa">Ativa</span></td>
+                        <td data-rotulo="Transações" class="numero">12</td>
+                        <td class="col-acoes">
+                            <details class="renomear">
+                                <summary class="botao botao--pequeno">Renomear<span class="sr-only"> Folha de pagamento</span></summary>
+                                <form class="formulario formulario--renomear"><fieldset class="grupo-opcoes" disabled><div class="formulario">
+                                    <div class="campo">
+                                        <label for="nome-9">Novo nome</label>
+                                        <input type="text" id="nome-9" name="nome" maxlength="60" required value="Folha de pagamento">
+                                    </div>
+                                    <button type="submit" class="botao botao--primario botao--pequeno">Salvar nome</button>
+                                </div></fieldset></form>
+                            </details>
+                            <form><fieldset class="grupo-opcoes" disabled>
+                                <button type="submit" class="botao botao--pequeno">Desativar<span class="sr-only"> Folha de pagamento</span></button>
+                            </fieldset></form>
+                            <form data-confirmar="Excluir a categoria “Folha de pagamento”? Esta ação não pode ser desfeita."><fieldset class="grupo-opcoes" disabled>
+                                <button type="submit" class="botao botao--pequeno botao--perigo">Excluir<span class="sr-only"> Folha de pagamento</span></button>
+                            </fieldset></form>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-descricao">Frete terceirizado</td>
+                        <td data-rotulo="Situação"><span class="etiqueta etiqueta--inativa">Inativa</span></td>
+                        <td data-rotulo="Transações" class="numero">6</td>
+                        <td class="col-acoes">
+                            <details class="renomear">
+                                <summary class="botao botao--pequeno">Renomear<span class="sr-only"> Frete terceirizado</span></summary>
+                                <form class="formulario formulario--renomear"><fieldset class="grupo-opcoes" disabled><div class="formulario">
+                                    <div class="campo">
+                                        <label for="nome-13">Novo nome</label>
+                                        <input type="text" id="nome-13" name="nome" maxlength="60" required value="Frete terceirizado">
+                                    </div>
+                                    <button type="submit" class="botao botao--primario botao--pequeno">Salvar nome</button>
+                                </div></fieldset></form>
+                            </details>
+                            <form><fieldset class="grupo-opcoes" disabled>
+                                <button type="submit" class="botao botao--pequeno">Ativar<span class="sr-only"> Frete terceirizado</span></button>
+                            </fieldset></form>
+                            <form data-confirmar="Excluir a categoria “Frete terceirizado”? Esta ação não pode ser desfeita."><fieldset class="grupo-opcoes" disabled>
+                                <button type="submit" class="botao botao--pequeno botao--perigo">Excluir<span class="sr-only"> Frete terceirizado</span></button>
+                            </fieldset></form>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-descricao">Impostos e taxas</td>
+                        <td data-rotulo="Situação"><span class="etiqueta etiqueta--ativa">Ativa</span></td>
+                        <td data-rotulo="Transações" class="numero">12</td>
+                        <td class="col-acoes">
+                            <details class="renomear">
+                                <summary class="botao botao--pequeno">Renomear<span class="sr-only"> Impostos e taxas</span></summary>
+                                <form class="formulario formulario--renomear"><fieldset class="grupo-opcoes" disabled><div class="formulario">
+                                    <div class="campo">
+                                        <label for="nome-12">Novo nome</label>
+                                        <input type="text" id="nome-12" name="nome" maxlength="60" required value="Impostos e taxas">
+                                    </div>
+                                    <button type="submit" class="botao botao--primario botao--pequeno">Salvar nome</button>
+                                </div></fieldset></form>
+                            </details>
+                            <form><fieldset class="grupo-opcoes" disabled>
+                                <button type="submit" class="botao botao--pequeno">Desativar<span class="sr-only"> Impostos e taxas</span></button>
+                            </fieldset></form>
+                            <form data-confirmar="Excluir a categoria “Impostos e taxas”? Esta ação não pode ser desfeita."><fieldset class="grupo-opcoes" disabled>
+                                <button type="submit" class="botao botao--pequeno botao--perigo">Excluir<span class="sr-only"> Impostos e taxas</span></button>
+                            </fieldset></form>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-descricao">Ingredientes</td>
+                        <td data-rotulo="Situação"><span class="etiqueta etiqueta--ativa">Ativa</span></td>
+                        <td data-rotulo="Transações" class="numero">50</td>
+                        <td class="col-acoes">
+                            <details class="renomear">
+                                <summary class="botao botao--pequeno">Renomear<span class="sr-only"> Ingredientes</span></summary>
+                                <form class="formulario formulario--renomear"><fieldset class="grupo-opcoes" disabled><div class="formulario">
+                                    <div class="campo">
+                                        <label for="nome-5">Novo nome</label>
+                                        <input type="text" id="nome-5" name="nome" maxlength="60" required value="Ingredientes">
+                                    </div>
+                                    <button type="submit" class="botao botao--primario botao--pequeno">Salvar nome</button>
+                                </div></fieldset></form>
+                            </details>
+                            <form><fieldset class="grupo-opcoes" disabled>
+                                <button type="submit" class="botao botao--pequeno">Desativar<span class="sr-only"> Ingredientes</span></button>
+                            </fieldset></form>
+                            <form data-confirmar="Excluir a categoria “Ingredientes”? Esta ação não pode ser desfeita."><fieldset class="grupo-opcoes" disabled>
+                                <button type="submit" class="botao botao--pequeno botao--perigo">Excluir<span class="sr-only"> Ingredientes</span></button>
+                            </fieldset></form>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-descricao">Manutenção de equipamentos</td>
+                        <td data-rotulo="Situação"><span class="etiqueta etiqueta--ativa">Ativa</span></td>
+                        <td data-rotulo="Transações" class="numero">4</td>
+                        <td class="col-acoes">
+                            <details class="renomear">
+                                <summary class="botao botao--pequeno">Renomear<span class="sr-only"> Manutenção de equipamentos</span></summary>
+                                <form class="formulario formulario--renomear"><fieldset class="grupo-opcoes" disabled><div class="formulario">
+                                    <div class="campo">
+                                        <label for="nome-11">Novo nome</label>
+                                        <input type="text" id="nome-11" name="nome" maxlength="60" required value="Manutenção de equipamentos">
+                                    </div>
+                                    <button type="submit" class="botao botao--primario botao--pequeno">Salvar nome</button>
+                                </div></fieldset></form>
+                            </details>
+                            <form><fieldset class="grupo-opcoes" disabled>
+                                <button type="submit" class="botao botao--pequeno">Desativar<span class="sr-only"> Manutenção de equipamentos</span></button>
+                            </fieldset></form>
+                            <form data-confirmar="Excluir a categoria “Manutenção de equipamentos”? Esta ação não pode ser desfeita."><fieldset class="grupo-opcoes" disabled>
+                                <button type="submit" class="botao botao--pequeno botao--perigo">Excluir<span class="sr-only"> Manutenção de equipamentos</span></button>
+                            </fieldset></form>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-descricao">Marketing</td>
+                        <td data-rotulo="Situação"><span class="etiqueta etiqueta--ativa">Ativa</span></td>
+                        <td data-rotulo="Transações" class="numero">19</td>
+                        <td class="col-acoes">
+                            <details class="renomear">
+                                <summary class="botao botao--pequeno">Renomear<span class="sr-only"> Marketing</span></summary>
+                                <form class="formulario formulario--renomear"><fieldset class="grupo-opcoes" disabled><div class="formulario">
+                                    <div class="campo">
+                                        <label for="nome-10">Novo nome</label>
+                                        <input type="text" id="nome-10" name="nome" maxlength="60" required value="Marketing">
+                                    </div>
+                                    <button type="submit" class="botao botao--primario botao--pequeno">Salvar nome</button>
+                                </div></fieldset></form>
+                            </details>
+                            <form><fieldset class="grupo-opcoes" disabled>
+                                <button type="submit" class="botao botao--pequeno">Desativar<span class="sr-only"> Marketing</span></button>
+                            </fieldset></form>
+                            <form data-confirmar="Excluir a categoria “Marketing”? Esta ação não pode ser desfeita."><fieldset class="grupo-opcoes" disabled>
+                                <button type="submit" class="botao botao--pequeno botao--perigo">Excluir<span class="sr-only"> Marketing</span></button>
+                            </fieldset></form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

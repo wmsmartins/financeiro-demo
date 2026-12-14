@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Protótipo estático (T2). Na vitrine, a CSP vai em meta. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+    <title>Catálogo de estados - Doceria Exemplo — empresa fictícia</title>
+    <link rel="icon" href="../../backend/public/assets/img/icone.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../backend/public/assets/css/app.css">
+</head>
+<body class="pagina-interna">
+    <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
+    <!-- Faixa da vitrine: SÓ na vitrine estática (vitrine.ativa).
+         Na aplicação real este parágrafo não é renderizado. -->
+    <p class="faixa-demo" role="note"><strong>Demonstração somente leitura com dados fictícios.</strong> Nada aqui pode ser salvo. A versão real roda em PHP + MySQL.</p>
+
+    <header class="topo" id="topo">
+        <a class="marca" href="painel.html">
+            <span class="marca-simbolo" aria-hidden="true">D</span>
+            <span class="marca-textos">
+                <span class="marca-nome">Doceria Exemplo — empresa fictícia</span>
+                <span class="marca-sistema">Controle financeiro</span>
+            </span>
+        </a>
+        <!-- [data-alternar-menu]: começa hidden; o app.js remove o hidden,
+             põe data-menu="fechado" no .topo e alterna aria-expanded. -->
+        <button type="button" class="botao-menu" data-alternar-menu aria-controls="menu-principal" aria-expanded="false" hidden>
+            <span class="botao-menu-icone" aria-hidden="true"></span>
+            Menu
+        </button>
+        <nav class="menu" id="menu-principal" aria-label="Menu principal">
+            <ul>
+                <li><a href="painel.html">Painel</a></li>
+                <li><a href="transacoes.html">Transações</a></li>
+                <li><a href="categorias.html">Categorias</a></li>
+                <li><a href="relatorios.html">Relatórios</a></li>
+                <li><a href="metas.html">Metas</a></li>
+                <li><a href="configuracoes.html">Configurações</a></li>
+                <li><a href="ajuda.html">Ajuda</a></li>
+            </ul>
+        </nav>
+        <div class="menu-usuario">
+            <span>Administrador</span>
+            <form method="post" action="logout.php">
+                <input type="hidden" name="csrf" value="">
+                <button type="submit">Sair</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="conteudo" id="conteudo" tabindex="-1">
+        <div class="cabecalho-pagina">
+            <div>
+                <h1>Catálogo de estados e componentes</h1>
+                <p class="cabecalho-pagina-contexto">Referência para backend (T4), javascript (T5) e QA. Não é tela do sistema.</p>
+            </div>
+        </div>
+
+        <h2>Mensagens após uma ação (flash)</h2>
+        <div class="mensagem mensagem-sucesso" role="status"><p>Transação salva.</p></div>
+        <div class="mensagem mensagem-erro" role="alert"><p>E-mail ou senha inválidos.</p></div>
+        <div class="mensagem mensagem-erro" role="alert"><p>Esta categoria tem 6 transações. Desative em vez de excluir.</p></div>
+        <div class="mensagem mensagem-atencao" role="status"><p>O período tem mais de 20.000 transações. Escolha um período menor para exportar.</p></div>
+        <div class="mensagem mensagem-info" role="status"><p>Nenhuma meta foi alterada.</p></div>
+
+        <h2 class="secao">Lista vazia (ainda não há transações)</h2>
+        <div class="estado" id="estado-vazio">
+            <p class="estado-titulo">Nenhuma transação lançada ainda</p>
+            <p>Comece lançando o que entrou ou saiu do caixa hoje.</p>
+            <div class="acoes"><a class="botao botao--primario" href="transacao.html">Nova transação</a></div>
+        </div>
+
+        <h2 class="secao">Sem resultados no filtro</h2>
+        <div class="estado" id="estado-sem-resultados">
+            <p class="estado-titulo">Nenhuma transação encontrada para os filtros escolhidos</p>
+            <p>Tente outro período, outra categoria ou uma palavra diferente na busca.</p>
+            <div class="acoes"><a class="botao" href="transacoes.html">Limpar filtros</a></div>
+        </div>
+
+        <h2 class="secao">Gráfico sem dados ou com erro</h2>
+        <div class="cartao">
+            <div class="grafico-area" data-estado="erro">
+                <p class="grafico-aviso">O gráfico não pôde ser exibido. Os mesmos valores estão em “Ver valores em tabela”, logo abaixo.</p>
+            </div>
+            <div class="grafico-area secao" data-estado="vazio">
+                <p class="grafico-aviso">Ainda não há lançamentos nos últimos 12 meses.</p>
+            </div>
+        </div>
+
+        <h2 class="secao">Botões</h2>
+        <div class="acoes">
+            <button type="button" class="botao botao--primario">Primário</button>
+            <button type="button" class="botao">Secundário</button>
+            <button type="button" class="botao botao--perigo">Excluir</button>
+            <button type="button" class="botao botao--primario" disabled>Desabilitado</button>
+            <button type="button" class="botao botao--primario" aria-busy="true" disabled>Salvando…</button>
+        </div>
+
+        <h2 class="secao">Etiquetas e valores</h2>
+        <p>
+            <span class="etiqueta etiqueta--entrada">Entrada</span>
+            <span class="etiqueta etiqueta--despesa">Despesa</span>
+            <span class="etiqueta etiqueta--ativa">Ativa</span>
+            <span class="etiqueta etiqueta--inativa">Inativa</span>
+            <span class="valor valor--entrada">+ R$ 1.900,00</span>
+            <span class="valor valor--despesa">− R$ 3.340,00</span>
+        </p>
+        <ul class="indicadores">
+            <li class="indicador indicador--resultado">
+                <h3 class="indicador-rotulo">Resultado do mês (negativo)</h3>
+                <p class="indicador-valor valor-negativo">− R$ 1.234,50</p>
+                <p class="indicador-apoio">Entradas menos despesas no mês</p>
+            </li>
+        </ul>
+
+        <h2 class="secao">Formulário na vitrine (somente leitura)</h2>
+        <form class="cartao formulario" aria-label="Exemplo de formulário desabilitado na vitrine">
+            <fieldset class="grupo-opcoes" disabled>
+                <div class="formulario">
+                    <div class="campo">
+                        <label for="exemplo-desc">Descrição</label>
+                        <input type="text" id="exemplo-desc" value="Vendas no balcão">
+                    </div>
+                    <div class="formulario-acoes">
+                        <button type="submit" class="botao botao--primario">Salvar transação</button>
+                    </div>
+                </div>
+            </fieldset>
+        </form>
+    </main>
+</body>
+</html>
